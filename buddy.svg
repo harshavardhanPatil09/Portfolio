@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 450">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2"/></pattern>
+<path id="star" d="M0-34Q3-3 28 0Q3 4 0 34Q-4 4-28 0Q-4-4 0-34Z"/>
+<pattern id="keys" width="23" height="15" patternUnits="userSpaceOnUse"><rect width="19" height="11" x="1" y="1" rx="2" fill="#fffaf0" stroke="#151514" stroke-width="2"/></pattern>
+</defs>
+<ellipse cx="251" cy="379" rx="208" ry="27" fill="url(#dots)"/>
+<g stroke="#151514" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#fffaf0">
+<path fill="none" d="M368 303c120-32 127 74 60 58s-26-58 2-21q15 25-51 40"/>
+<g transform="rotate(6 250 220)">
+<path fill="#151514" d="M127 289v46q0 12 15 12h208l42-28v-41Z"/>
+<rect x="123" y="283" width="224" height="56" rx="10"/>
+<path fill="#ff91bb" d="M116 82 172 53q6-4 20-4h197q23 0 23 24v193q0 17-12 24l-51 29Z"/>
+<path fill="url(#dots)" d="m352 105 60-34v200l-60 43Z"/>
+<rect x="101" y="78" width="258" height="244" rx="23"/>
+<rect x="121" y="98" width="218" height="166" rx="25" fill="#141414"/>
+<path fill="#ff91bb" d="M143 126Q146 111 167 111Q235 106 302 112Q330 114 331 138L331 228Q330 251 308 253Q238 260 160 253Q139 251 138 231Q134 173 143 126Z"/>
+<g fill="#151514"><ellipse cx="201" cy="168" rx="6" ry="19"/><ellipse cx="261" cy="168" rx="6" ry="19"/></g>
+<path d="M193 200q37 48 77 0" fill="none" stroke-width="7"/>
+<path d="m168 193 5-9m5 10 5-9m97 8 5-9m5 10 5-9" stroke-width="3"/>
+<circle cx="137" cy="292" r="8" fill="#ff91bb"/>
+<path d="M244 292h86" stroke-width="10"/>
+<path d="m373 147 24-15m-24 27 24-15m-24 27 24-15m-24 27 24-15"/>
+</g>
+<g transform="translate(86 326) rotate(6)">
+<path d="M0 0h236l-26 49v12H-28V48Z" fill="#ff91bb"/>
+<path d="M0 0h236l-26 49H-28Z"/>
+<g transform="translate(8 4) skewX(-30) scale(.95 .86)"><path fill="url(#keys)" stroke="none" d="M0 0h230v45H0Z"/><rect x="68" y="31" width="93" height="11" rx="3" stroke-width="2"/></g></g>
+<path d="M338 386q4-40 44-34 25 4 20 29-6 26-54 16Z"/><path d="m365 372 13-19m-30 14 48 9"/>
+<use href="#star" x="61" y="122" fill="#ff91bb"/><use href="#star" transform="translate(453 222) scale(.74)" fill="#151514"/><use href="#star" transform="translate(52 270) scale(.52)"/>
+<path d="m404 39 13-26m3 38 30-22m-18 38 31-6" stroke-width="6"/>
+</g></svg>
