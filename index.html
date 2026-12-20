@@ -3,28 +3,650 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Harshavardhan Patil — Applied AI & Full-Stack Developer</title>
-<meta name="description" content="Harshavardhan Patil’s portfolio of full-stack applications, machine learning projects and conversational AI.">
-<link rel="stylesheet" href="style.css">
-<header id="top"><a class="logo" href="#top">HP<span>.</span></a>
-<nav><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="resume" href="Harshavardhan-Patil.pdf" download>Résumé <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v14m-6-6 6 6 6-6M4 16v5h16v-5"/></svg></a></header>
+<meta name="description" content="A handwritten portfolio of AI products, voice agents and web apps by Harshavardhan Patil in Pune.">
+<style>
+@font-face{font-family:Hand;src:url(assets/0.ttf)}
+@font-face{font-family:Book;src:url(assets/1.ttf);font-style:italic}
+@font-face{font-family:Book;src:url(assets/2.ttf)}
+@font-face{font-family:Body;src:url(assets/400.woff2)}
+@font-face{font-family:Body;src:url(assets/500.woff2);font-weight:500}
+@font-face{font-family:Body;src:url(assets/700.woff2);font-weight:700}
+*{box-sizing:border-box}
+:root{--paper:#f6f2e9;--ink:#1836a3;--black:#16161a;--mute:#6c675d}
+body{margin:0;background:radial-gradient(circle,#d8d0bf 1px,transparent 1.2px) center top/26px 26px,var(--paper);color:var(--black);font:500 17px/1.55 Body,Arial,sans-serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.19;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
+button{border:none;background:none;padding:0}
+a:hover,button:hover{color:var(--ink)}
+header,nav,.buttons,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:25px}
+header{position:fixed;inset:0 0 auto;padding:20px 6vw;z-index:8;font-size:15px;font-weight:700}
+.scrolled{background:#f6f2e9e6;backdrop-filter:blur(9px)}
+.brand{font:italic 31px Book;letter-spacing:-1px}
+.brand b{color:var(--ink)}
+nav a{position:relative}
+nav a:after{content:"";position:absolute;inset:100% 0 auto;height:3px;background:var(--ink);transform:scaleX(0) rotate(-2deg);transition:.3s;border-radius:50%}
+nav a:hover:after{transform:scaleX(1) rotate(-2deg)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:12px 23px;border-radius:40px;border:1.5px solid var(--black);font:700 16px Body;transition:.2s}
+.solid,.pill:hover{background:var(--black);color:white}
+.solid:hover{background:var(--ink);border-color:var(--ink)}
+html{scrollbar-gutter:stable}
+#hero{position:relative;overflow:hidden;grid-template-columns:100%;min-height:100svh;display:grid;justify-items:center;align-content:center;text-align:center;padding:94px 0 110px;user-select:none}
+#hello,.hand,h2,h3,.hint,#dip,small{font:normal 36px/1.05 Hand,cursive;color:var(--ink)}
+#hello{transform:rotate(-3deg);margin-bottom:-.6em}
+#title{width:min(880px,90vw,98svh);aspect-ratio:760/300;height:auto;pointer-events:none}
+h1{font:normal clamp(31px,3.6vw,51px)/1.1 Book,serif;margin:12px 16px;letter-spacing:-.025em}
+h1 i{color:var(--ink)}
+#hero p{max-width:565px;margin:2px 24px 26px;color:var(--mute)}
+.buttons{justify-content:center;gap:14px;position:relative;z-index:3}
+.hint{position:absolute;bottom:24px;font-size:21px;color:var(--mute)}
+#scribble,#lines{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2;overflow:hidden;color:var(--ink)}
+#scribble{height:100%}
+#pen{pointer-events:none;position:fixed;top:0;left:0;width:36px;height:246px;transform-origin:50% 100%;z-index:6;will-change:transform;visibility:hidden}
+#station{position:fixed;bottom:22px;right:3.6vw;z-index:5;text-align:center}
+#bottle{width:94px;display:block;transform:rotate(6deg);color:var(--ink);filter:drop-shadow(4px 7px 4px #25170042);transition:transform .25s}
+#bottle:hover{transform:rotate(-3deg) translateY(-4px)}
+#dip{position:absolute;right:93%;bottom:20%;width:90px;transform:rotate(-10deg);font-size:23px}
+#station:has(#palette:not([hidden])) #dip{visibility:hidden}
+#palette{position:absolute;right:0;bottom:113%;padding:16px;background:var(--paper);box-shadow:0 6px 28px #30291b26;border:1px solid #d7cfbe;border-radius:18px;width:234px;font-size:14px}
+#colors{display:flex;justify-content:space-between;margin-top:10px}
+#colors button{border-radius:50%;width:30px;height:30px;outline-offset:3px}
+[aria-pressed=true]{outline:1px solid black}
+#clear{color:var(--mute);text-decoration:underline;margin-left:12px}
+main>section:not(#hero),footer{width:min(78%,1030px);margin:auto;padding:135px 0 30px;scroll-margin-top:12px}
+h2{font-size:clamp(45px,5.5vw,78px);letter-spacing:-.035em;max-width:820px;margin:0 0 44px;transform:rotate(-1deg)}
+h3{font-size:36px;margin:0}
+small{font-size:23px}
+#about p{font-size:clamp(19px,2vw,24px);max-width:805px}
+#skills{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#skills span{padding:7px 16px;border:1px solid #938b7c;border-radius:30px;font-size:15px}
+#steps,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.step strong{font:normal 54px Book;display:inline-block;margin:14px 0 25px 10px}
+.step svg{width:58px;height:58px;margin-left:33px;vertical-align:middle}
+.step p{margin:5px 0}
+.grid{grid-template-columns:1fr 1fr;gap:42px}
+article{background:#fbf8f1;border:1px solid #d5ccbc;padding:24px;box-shadow:2px 5px 8px #533e1710;position:relative}
+.art{background:repeating-linear-gradient(transparent 0 25px,#1836a315 25px 26px);display:grid;place-items:center;height:190px;margin-bottom:18px}
+.art svg{height:155px;width:100%;transition:transform .4s;filter:url(#rough)}
+article:hover .art svg{transform:rotate(-4deg) scale(1.08)}
+article p{min-height:3.1em;margin:12px 0}
+article a,footer a{font-weight:700;font-size:15px;border-bottom:1px solid}
+article a{margin-right:18px}
+.tick{position:absolute;right:16px;top:12px;width:36px;height:36px}
+.row{justify-content:start;padding:24px 0;border-top:1px solid #ada697}
+.row strong{font:normal 31px Book;min-width:34%}
+.row p{margin:0;max-width:510px}
+#proof{position:relative}
+#seal{position:absolute;right:0;top:118px;width:100px;transform:rotate(-14deg);filter:drop-shadow(2px 4px 3px #40231355)}
+#contact{text-align:center;padding:190px 0 140px!important}
+#contact h2{margin:0 auto 62px}
+#mail{font-size:20px;padding:18px 32px}
+footer{border-top:1px solid #ada697;padding:30px 0 100px!important;flex-wrap:wrap;justify-content:center}
+.fade{visibility:hidden;opacity:0;transition:opacity .45s}
+.ready .fade{visibility:visible;opacity:1}
+.word{display:inline-block;white-space:nowrap}
+#hello:not([aria-label]),h2:not([aria-label]),h3:not([aria-label]){visibility:hidden}
+.letter{display:inline-block;opacity:0}
+@media(max-width:1000px){nav{display:none}#steps{grid-template-columns:1fr 1fr}#pen{height:190px;width:28px}.grid{gap:20px}#seal{width:75px;top:70px}}
+@media(max-width:720px){
+#hello{font-size:28px;margin-bottom:0}
+#title{width:92vw}
+#hero p{font-size:16px}
+.hint{max-width:68%;font-size:17px;bottom:36px;left:5%}
+#station{right:12px;bottom:10px}
+#bottle{width:63px}#dip{bottom:100%;right:0;font-size:18px}
+#pen{width:22px;height:150px}
+header{padding:15px 5vw}.brand{font-size:26px}.pill{padding:11px 16px;font-size:14px;gap:8px}
+main>section:not(#hero),footer{width:82%;padding-top:110px}
+h2{font-size:42px;margin-bottom:32px}
+.grid{grid-template-columns:1fr}
+.row{display:block}.row strong{display:block;margin:8px 0}
+#seal{width:57px;top:50px;right:-4%}
+#steps{gap:20px}.step svg{margin-left:15px;width:40px}.step strong{font-size:40px}
+article{padding:17px}h3{font-size:30px}
+#mail{font-size:16px}
+footer{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header class="fade"><a href="#hero" class="brand">Harshavardhan<b>.</b></a>
+<nav><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#proof">Achievements</a><a href="#contact">Contact</a></nav>
+<a class="pill solid" href="#contact">Let's talk ↗</a></header>
 <main>
-<section class="hero">
-<div><div class="role"><b>✳</b> Applied AI &amp; Full-Stack Developer</div>
-<h1>Harshavardhan<br>Patil<span>.</span></h1>
-<p>I build full-stack web apps and AI tools, from analytics dashboards to voice assistants that speak Hinglish.</p>
-<div class="actions"><a class="primary" href="#work">View projects ↓</a>
-<a href="https://github.com/harshavardhanPatil09" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.6 10.6 0 0 1 5.52 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1"/></svg></a>
-<a href="https://www.linkedin.com/in/harshavardhan-patil-868a8a339/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path fill="white" d="M5 9h3v10H5zm5 0h3v1.4c2-3 6-2 6 2.5V19h-3v-5c0-3-3-3-3 0v5h-3z"/><circle fill="white" cx="6.5" cy="6" r="1.6"/></svg></a></div></div>
-<img src="buddy.svg" alt="Illustration of a smiling pink retro computer">
+<section id="hero">
+<div id="hello">hi, i'm harshavardhan</div>
+<canvas id="title" width="760" height="300" aria-label="portfolio"></canvas>
+<h1 class="fade">I build AI products that actually <i>work</i> for real people.</h1>
+<p class="fade">Applied AI full-stack developer from Pune. Web apps, voice agents and ML systems, built to be fast, private and reliable.</p>
+<div class="buttons fade"><a class="pill solid" href="#work">See my work ↓</a><a class="pill" href="#contact">Let's talk ↗</a></div>
+<div class="hint fade"><span id="tip">psst… draw anywhere up here, then scroll. the pen keeps going ✎</span><button hidden id="clear">Clear</button></div>
+<svg id="scribble"></svg>
 </section>
-<section id="work"><div class="heading"><h2>Selected projects<span>.</span></h2><a href="https://github.com/harshavardhanPatil09?tab=repositories">All repositories ↗</a></div>
-<div class="grid">
-<article><div class="art leaf"><svg viewBox="0 0 200 120"><path d="M100 110V64Q45 70 39 16Q100 18 100 64Q108 12 165 12Q161 70 100 64M65 40l35 24 40-30M56 110q44-44 88 0Z"/></svg></div><h3>BioPhyto</h3><p>Researchers can import experiment data from Excel, compare plant growth across batches and export PDF reports.</p><small>React · FastAPI · PostgreSQL</small><a href="https://github.com/harshavardhanPatil09/Biopytho">Code ↗</a> <a href="https://biopytho.vercel.app">Live demo ↗</a></article>
-<article><div class="art voice"><svg viewBox="0 0 200 120"><path stroke-width="10" d="M20 54v12m20-29v46m20-60v74m20-52v30m20-64v98m20-74v50m20-62v74m20-51v28m20-19v10"/></svg></div><h3>Antigravity Voice</h3><p>A local-first assistant that listens in Hindi and Hinglish, remembers earlier turns and streams spoken replies.</p><small>Python · Pipecat · Ollama</small><a href="https://github.com/harshavardhanPatil09/End-to-End-voice-for-INDIA">Code ↗</a></article>
-<article><div class="art aero"><svg viewBox="0 0 200 120"><path d="M12 64 183 9l-55 103-29-39-38 25 6-31Z M67 67 183 9 99 73M61 98l38-25"/></svg></div><h3>AeroPredict</h3><p>A predictive maintenance dashboard that uses NASA sensor data to estimate how much operating time a jet engine has left.</p><small>Deep learning · Explainable AI</small><a href="https://github.com/harshavardhanPatil09/AeroPredict">Code ↗</a></article>
-<article><div class="art money"><svg viewBox="0 0 200 120"><circle cx="100" cy="60" r="53"/><path d="M79 30h44M79 45h44M91 30c28 0 28 32 0 32H80l30 30"/></svg></div><h3>FinFlow</h3><p>An offline-first personal finance app for tracking spending, setting savings goals and asking questions about a budget.</p><small>Flutter · SQLite · LangChain</small><a href="https://github.com/Shreyasnalle/FinFlow">Code ↗</a></article>
-</div></section>
-<section id="about"><h2>About me<span>.</span></h2><p>I’m studying Computer Science at AISSMS Institute of Information Technology (B.Tech, 2024–2028). I work with React and TypeScript on the frontend, Python and FastAPI on the backend, and PyTorch for machine learning.</p><p>In 2026, I completed a ten-week AI and machine learning internship with AICTE and EduSkills. I’m also a co-inventor of the Hybrid Non-Intrusive Load Monitoring System, registered in India under design number 520474-001.</p></section>
-<section id="contact"><h2>Get in touch<span>.</span></h2><a href="mailto:Patilharshavardhan554@gmail.com">Patilharshavardhan554@gmail.com ↗</a></section>
-</main><footer>© Harshavardhan Patil <a href="#top">Back to top ↑</a></footer></html>
+<section id="about"><h2>Part engineer, part tinkerer, fully curious.</h2>
+<p>I'm a CS student at AISSMS IIT who likes shipping AI into real products: finance apps, lab platforms and voice assistants that understand Hinglish. I care about systems that run reliably, protect user privacy and feel simple to use. I'm also a co-inventor on a registered design patent for a smart energy-monitoring system.</p>
+<h3>What I do</h3><div id="skills"></div></section>
+<section id="process"><h2>My process</h2><div id="steps"></div></section>
+<section id="work"><h2>Selected work</h2><div class="grid"></div></section>
+<section id="proof"><h2>things i'm proud of</h2>
+<svg id="seal" viewBox="0 0 100 100" aria-hidden="true">
+<radialGradient id="wax"><stop stop-color="#bd3023"/><stop offset=".74" stop-color="#87160e"/><stop offset=".82" stop-color="#e85442"/><stop offset=".9" stop-color="#b21c13"/><stop offset="1" stop-color="#670905"/></radialGradient>
+<path fill="url(#wax)" d="M50 1Q77 1 83 15T98 42Q102 61 89 76T61 96Q35 102 21 90T3 62Q-3 39 11 27T25 9Q30 3 50 1"/>
+<text x="50" y="62" text-anchor="middle" fill="#7e1009" stroke="#ea5b4b" stroke-width=".6" style="font:italic 40px Book">HP</text></svg>
+<div class="row"><small>2026</small><strong>Registered design patent</strong><p>Co-inventor of the Hybrid Non-Intrusive Load Monitoring System. Indian design no. 520474-001.</p></div>
+<div class="row"><small>2026</small><strong>AICTE AI-ML internship</strong><p>Completed a ten-week virtual internship with AICTE and EduSkills.</p></div>
+<div class="row"><small>2024</small><strong>TechFieasta finalist</strong></div></section>
+<section id="contact"><h2>let's build something.</h2><a class="pill solid" id="mail" href="mailto:Patilharshavardhan554@gmail.com">Get in touch ↗</a></section>
+</main>
+<footer><a href="mailto:Patilharshavardhan554@gmail.com">Email</a><a href="https://github.com/harshavardhanPatil09">GitHub ↗</a><a href="https://www.linkedin.com/in/harshavardhan-patil-868a8a339/">LinkedIn ↗</a><a href="Harshavardhan-Patil.pdf" download>Download résumé ↓</a><a href="#hero">Back to top ↑</a></footer>
+<svg id="lines" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+<div id="station" class="fade">
+<div id="palette" hidden><span id="choice" aria-live="polite"></span><div id="colors"></div></div>
+<button id="bottle" aria-label="Choose gel ink" aria-controls="palette" aria-expanded="false">
+<span id="dip">dip me ↘</span>
+<svg viewBox="0 0 100 106" style="display:block">
+<defs>
+<linearGradient id="glass"><stop stop-color="#433b32"/><stop offset=".08" stop-color="#eee"/><stop offset=".15" stop-color="#a5a299"/><stop offset=".28" stop-color="white"/><stop offset=".56" stop-color="#989791"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#38352e"/></linearGradient>
+<linearGradient id="shine"><stop stop-opacity=".8"/><stop offset=".14" stop-color="white" stop-opacity=".38"/><stop offset=".2" stop-opacity=".1"/><stop offset=".76" stop-opacity=".44"/><stop offset=".84" stop-color="white" stop-opacity=".23"/><stop offset=".9" stop-opacity=".56"/><stop offset="1"/></linearGradient>
+<filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter>
+<path id="jar" d="M10 48Q50 66 90 48L89 87Q46 105 11 87Z"/>
+</defs>
+<path d="M26 26L5 39Q1 42 4 90Q50 116 96 90Q99 42 95 39L74 26V13H26Z" fill="url(#glass)" stroke="#57524e"/>
+<path d="M5 42Q50 66 95 42L93 90Q50 112 7 90Z" fill="url(#shine)"/>
+<g fill="currentColor"><use href="#jar"/><ellipse cx="50" cy="47" rx="40" ry="9"/><ellipse cx="50" cy="29" rx="25" ry="10"/></g>
+<use href="#jar" fill="url(#shine)"/>
+<path d="M26 12V30Q50 41 74 30V12" fill="url(#shine)" stroke="#342c2b"/>
+<ellipse cx="50" cy="13" rx="27" ry="11" fill="url(#glass)" stroke="#413d3b"/>
+<ellipse cx="50" cy="13" rx="22" ry="8" fill="#101019"/>
+<ellipse id="mouth" cx="50" cy="15" rx="20" ry="5" fill="currentColor"/>
+<ellipse id="ripple" cx="50" cy="15" rx="12" ry="3" fill="none" stroke="white" opacity="0"/>
+<path d="M9 41L24 34M13 55v26M29 10q6-5 16-5M24 93l20 4" fill="none" stroke="white" stroke-width="2" opacity=".85"/>
+</svg></button></div>
+<svg id="pen" preserveAspectRatio="xMidYMax meet" viewBox="0 0 44 300" aria-hidden="true">
+<defs>
+<linearGradient id="navy"><stop stop-color="#02040b"/><stop offset=".13" stop-color="#0d2042"/><stop offset=".27" stop-color="#324a70"/><stop offset=".32" stop-color="#8393b0"/><stop offset=".37" stop-color="#233555"/><stop offset=".55" stop-color="#0c1930"/><stop offset=".86" stop-color="#010308"/><stop offset="1" stop-color="#172546"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#603110"/><stop offset=".17" stop-color="#e1a23c"/><stop offset=".3" stop-color="#fffbd5"/><stop offset=".52" stop-color="#d79d3c"/><stop offset=".7" stop-color="#63310b"/><stop offset=".9" stop-color="#ffd572"/><stop offset="1" stop-color="#774824"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#444"/><stop offset=".24" stop-color="#ddd"/><stop offset=".4" stop-color="white"/><stop offset=".51" stop-color="#aba99b"/><stop offset=".79" stop-color="#424243"/><stop offset="1" stop-color="#ddd"/></linearGradient>
+</defs>
+<path fill="url(#steel)" stroke="#494331" d="M10 244L7 265Q16 278 22 300Q27 280 37 265L34 244Z"/>
+<path fill="none" stroke="#8e6427" stroke-width="1.6" d="M12 248L10 264L22 283L34 264L32 248M17 260l5-6 5 6-5 7Z"/>
+<circle cx="22" cy="273" r="2"/><path d="M22 273V300" stroke="#111"/>
+<path fill="url(#navy)" d="M4 172H40Q33 227 39 245H5Q11 224 4 172"/>
+<path fill="url(#navy)" d="M2 177Q0 56 7 13Q9 1 22 1T37 13Q44 56 42 177Z"/>
+<path fill="url(#gold)" d="M2 169H42V181H2ZM2 164H42V167H2ZM4 241H40V247H4ZM6 16H38V21H6Z"/>
+<path fill="url(#gold)" stroke="#402706" stroke-width=".6" d="M13 17Q16 10 23 17L20 105Q17 113 13 105Z"/><circle cx="16.5" cy="104" r="4" fill="url(#gold)"/>
+<circle id="drop" cx="22" cy="296" r="3.6" fill="var(--ink)" opacity="0"/><circle cx="22" cy="298" r="1.8" fill="var(--ink)"/>
+</svg>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const hero=$('#hero'),pen=$('#pen'),title=$('#title'),hello=$('#hello'),lines=$('#lines'),bottle=$('#bottle'),palette=$('#palette')
+const inks={'Classic Blue Gel':'#1836A3','Black Gel':'#171717','Purple Gel':'#6536C7','Green Gel':'#087F5B','Red Gel':'#C62828'}
+let ink=Object.values(inks)[0]
+try{const saved=localStorage.getItem('gel');if(Object.values(inks).includes(saved))ink=saved}catch{}
+const skills=['AI-integrated web apps','Full-stack development','REST APIs (FastAPI)','LLM agents','Voice AI','Machine learning','Cross-platform apps']
+const steps=[
+ ['Listen','Understand the problem.','M6 6H51V37H27L13 50V37H6Z M16 18H41M16 26H32'],
+ ['Prototype','Test the idea fast.','M21 40C21 30 10 29 11 17C12 -2 45 -3 46 17C47 29 36 30 36 40Z M21 46H36M25 52H32M28 39V23L21 18M28 23L35 18'],
+ ['Build','Clean, secure code.','M16 12L3 27L16 41M40 12L53 27L40 41M34 5L22 50'],
+ ['Ship','Deploy and iterate.','M3 20L53 3L38 50L24 34L15 44L16 27Z M16 27L53 3L24 34']]
+const projects=[
+ ['AeroPredict','Estimate a jet engine’s remaining life from NASA sensor data and explore which readings influenced the prediction.','AeroPredict','M20 68L184 14L128 121L93 84L58 105L66 76Z M66 76L184 14L93 84M58 105L93 84M22 104L5 114M65 115L47 126'],
+ ['BioPhyto','Import lab data, compare plant growth across batches and export bioassay reports.','Biopytho','M77 9H123V19H77Z M84 20V53L45 110Q42 122 58 122H142Q158 122 155 110L116 53V20M63 84Q80 75 100 84T137 84M100 102V57Q56 59 44 20Q96 21 100 57Q103 9 162 6Q151 54 100 57M69 39L100 57L137 26M75 95H89M67 106H82'],
+ ['Antigravity Voice','Speak Hindi or Hinglish with a local-first assistant that remembers earlier turns and streams its replies.','End-to-End-voice-for-INDIA','M77 26A23 23 0 0 1 123 26V64A23 23 0 0 1 77 64Z M62 54V65A38 38 0 0 0 138 65V54M100 103V124M75 124H125M77 32H91M77 43H91M77 54H91M44 33V80M29 20V91M14 45V66M156 33V80M171 20V91M186 45V66'],
+ ['FinFlow','Track spending and savings offline, then ask an AI assistant questions about your budget.','Shreyasnalle/FinFlow','M22 38L139 6L148 38M22 38H171V118H22Z M176 61H127Q109 78 127 95H176Z M140 78a4 4 0 1 0 .1 0M37 99L60 74L72 83L100 54M82 54H100V72'],
+ ['PowerPilot','An agent that balances electrical loads in smart buildings.','PowerPilot','M13 64L99 5L187 64M36 50V121H164V50M102 37L70 82H98L90 112L130 63H101Z'],
+ ['Smart Inventory System','Manage stock, create bills and review sales in a Java desktop app backed by MySQL.','SmartInventroySystem','M26 32L99 5L174 32V97L99 125L26 97Z M26 32L99 62L174 32M99 62V125M55 21L130 49V77L147 70V42L72 15M41 79L71 92M41 88L62 97']]
+$('#skills').innerHTML=skills.map(x=>'<span>'+x+'</span>').join('')
+$('#steps').innerHTML=steps.map(([t,d,path],i)=>`<div class="step"><strong>0${i+1}</strong><svg viewBox="0 0 58 58" stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="${path}"/></svg><h3>${t}</h3><p>${d}</p></div>`).join('')
+$('.grid').innerHTML=projects.map(([t,d,url,path],i)=>`<article><div class="tick"></div><div class="art"><svg viewBox="0 0 200 135" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg></div><h3>${t}</h3><p>${d}</p><a href="https://github.com/${url.includes('/')?url:'harshavardhanPatil09/'+url}">View code ↗</a>${i===1?'<a href="https://biopytho.vercel.app">Live demo ↗</a>':''}</article>`).join('')
+const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const coarse=matchMedia('(pointer:coarse)').matches
+if(coarse)$('#tip').textContent='scroll down. the pen keeps writing ✎'
+const ctx=title.getContext('2d')
+function curve(str){
+ const p=str.split(' ').map(s=>s.split(',').map(Number)),out=[p[0]]
+ let cost=0,angle
+ for(let i=0;i<p.length-1;i++){
+  const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c
+  const count=Math.ceil(Math.hypot(c[0]-b[0],c[1]-b[1]))
+  for(let j=1;j<=count;j++){
+   const t=j/count
+   const [x,y]=b.map((v,k)=>v+.5*t*(c[k]-a[k]+t*(2*a[k]-5*v+4*c[k]-d[k]+t*(3*(v-c[k])+d[k]-a[k]))))
+   const [u,w]=out.at(-1),r=Math.atan2(y-w,x-u)
+   cost+=Math.hypot(x-u,y-w)*(1+9*Math.abs(Math.sin(r-(angle??r))))
+   angle=r;out.push([x,y,cost])
+  }
+ }
+ return out
+}
+const strokes=['14,212 40,190 62,140 72,116 69,170 64,232 59,284 66,236 71,176 76,146 96,122 122,119 137,142 131,176 107,197 80,192 98,202 130,200 160,178 180,126 160,121 148,150 154,189 178,203 202,189 208,152 196,124 181,122 195,131 222,124 240,106 246,126 263,117 268,146 266,200 284,196 302,166 316,96 322,44 316,108 313,170 319,198 340,202 358,182 376,128 394,62 392,38 378,42 371,84 369,152 366,222 360,282 374,270 381,236 386,206 404,199 426,182 446,124 426,122 414,150 419,189 442,203 465,189 470,152 459,124 445,122 459,131 486,124 506,96 526,56 528,36 515,36 505,66 502,126 502,182 510,200 530,200 548,180 560,148 566,120 564,162 566,196 584,203 604,186 622,124 602,121 590,150 595,189 618,203 641,189 646,152 635,124 621,122 636,130 668,124 700,112','296,96 318,92 343,90','563,85 566,90 569,95','700,112 726,140 724,180 706,224 640,248 480,258 300,256 150,250 70,244'].map(curve)
+const times=[[2250,3300],[5820,350],[6390,120],[6800,1000]]
+function sizeCanvas(){
+ const k=title.clientWidth*Math.min(devicePixelRatio,2)/760
+ title.width=Math.round(760*k);title.height=Math.round(300*k);ctx.setTransform(k,0,0,k,0,0)
+}
+function letterInk(ms){
+ ctx.clearRect(0,0,762,302);ctx.strokeStyle=ctx.fillStyle=ink;ctx.lineWidth=1.6;ctx.lineJoin='round'
+ let tip=strokes[0][0]
+ strokes.forEach((s,i)=>{
+  const f=clamp((ms-times[i][0])/times[i][1])
+  if(!f){if(ms===times[i][0])tip=s[0];return}
+  const n=[13,10,10,5][i]/Math.sqrt(8)
+  let j=0
+  ctx.beginPath()
+  while(j+1<s.length&&s[j+1][2]<=f*s.at(-1)[2]){
+   const [x,y]=s[j],[u,v]=s[++j]
+   const z=u+v>x+y?n:-n
+   ctx.moveTo(x+z,y-z);ctx.lineTo(u+z,v-z);ctx.lineTo(u-z,v+z);ctx.lineTo(x-z,y+z);ctx.closePath()
+  }
+  ctx.fill('nonzero');ctx.beginPath();ctx.moveTo(...s[0])
+  for(let k=1;k<=j;k++)ctx.lineTo(s[k][0],s[k][1])
+  ctx.stroke();tip=s[j]
+  if(f<1&&j>2){
+   ctx.save();ctx.strokeStyle='rgba(255,255,255,.38)';ctx.lineWidth=1.2
+   ctx.beginPath()
+   for(let k=Math.max(0,j-44);k<=j;k++)ctx.lineTo(s[k][0]+n*.45,s[k][1]-n*.45)
+   ctx.stroke();ctx.restore()
+  }
+  if(i!==2)for(const point of [s[0],tip]){ctx.beginPath();ctx.arc(point[0],point[1],n*.85,0,Math.PI*2);ctx.fill()}
+ })
+ return tip
+}
+const box=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top+scrollY,w:r.width,h:r.height}}
+const split=el=>{
+ const label=el.textContent;el.setAttribute('aria-label',label)
+ el.innerHTML=label.split(' ').map(w=>'<span aria-hidden="true" class="word">'+[...w].map(c=>'<span class="letter">'+c+'</span>').join('')+'</span>').join(' ')
+}
+;[hello,...all('h2,h3')].forEach(split)
+function writer(el){
+ el.querySelectorAll('.letter').forEach(c=>c.style.transform='none')
+ const chars=[...el.querySelectorAll('.letter')],pos=chars.map(box)
+ return f=>{
+  const progress=f*chars.length
+  chars.forEach((c,i)=>{
+   const a=clamp(progress-i)
+   c.style.opacity=a;c.style.transform='translateY('+3*(1-a)+'px)'
+  })
+  const i=Math.min(chars.length-1,Math.floor(progress)),p=pos[i],r=p.h*.13
+  return [p.x+p.w*(progress-i)-.45*r*Math.sin(progress*3),p.y+p.h*.58+r*Math.cos(progress*3)]
+ }
+}
+let excursions=[],route,routeLength,routeMax,distances,pieces=[],introWrite,done=false,start,draw=null,dipping=false,current=[0,0],rest=[0,0],timer
+function place([x,y],lift=0,angle=0){
+ if(reduced)return
+ current=[x,y];pen.style.visibility='visible'
+ pen.style.transform=`translate3d(${x}px,${y-12*lift}px,0) translate(-50%,-100%) rotate(${33+angle}deg)`
+ pen.style.filter=`drop-shadow(${3+5*lift}px ${4+8*lift}px ${2+5*lift}px #20190855)`
+}
+function pathIn(parent,d){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ path.setAttribute('d',d);parent.append(path);return path
+}
+// Follow measured glyphs and lift between wrapped lines.
+function headingWriter(el){
+ const chars=[...el.querySelectorAll('.letter')]
+ chars.forEach(c=>c.style.transform='none')
+ const boxes=chars.map(box),segments=[]
+ let total=0
+ boxes.forEach((b,i)=>{
+  const prev=boxes[i-1],next=boxes[i+1]
+  if(prev&&b.y-prev.y>prev.h*.5){
+   segments.push({start:total,end:total+5,from:[prev.x+prev.w,prev.y+prev.h*.6],to:[b.x,b.y+b.h*.6]})
+   total+=5
+  }
+  const right=next&&next.y-b.y<b.h*.5?next.x:b.x+b.w
+  const width=right-b.x
+  const cost=Math.max(.6,width/b.h*2.6)
+  segments.push({start:total,end:total+cost,b,width,char:chars[i]})
+  total+=cost
+ })
+ return progress=>{
+  const at=progress*total
+  let tip
+  for(const seg of segments){
+   const f=clamp((at-seg.start)/(seg.end-seg.start))
+   if(seg.char)seg.char.style.opacity=clamp((f-.08)*1.4)
+   if(at<seg.start||at>seg.end)continue
+   if(!seg.char)tip={point:travel(seg.from,seg.to,f),lift:Math.sin(Math.PI*f)}
+   else{
+    const {b,width}=seg
+    tip={point:[b.x+width*f,b.y+b.h*(.6-.17*Math.sin(2*Math.PI*f))],lift:0}
+   }
+  }
+  return tip
+ }
+}
+function layout(){
+ lines.style.visibility='hidden'
+ sizeCanvas();introWrite=writer(hello)
+ lines.replaceChildren();excursions=[];pieces=[];lines.style.height='0'
+ lines.style.height=document.body.scrollHeight+'px'
+ const t=box(title),left=box($('#about')).x
+ rest=[t.x+70*t.w/760,t.y+244*t.h/300]
+ function add(fn,weight=1){pieces.push({fn,weight})}
+ function path(d,weight=1,el=null){
+  const p=el||pathIn(lines,d),len=p.getTotalLength()
+  p.style.strokeDasharray=len+' '+len
+  add(f=>{
+   p.style.strokeDashoffset=len*(1-f)
+   const q=p.getPointAtLength(len*f)
+   if(!el)return[q.x,q.y]
+   const v=q.matrixTransform(p.getScreenCTM());return[v.x,v.y+scrollY]
+  },weight)
+ }
+ // Draw one visual row per excursion. Separate SVG subpaths need actual pen lifts.
+ function markRow(y){
+  const last=excursions.at(-1)
+  if(last.strokes&&Math.abs(last.y-y)<10)return last
+  const row={y,strokes:[],count:0}
+  excursions.push(row)
+  return row
+ }
+ function stroke(row,p){
+  const length=p.getTotalLength()
+  p.style.strokeDasharray=length+' '+length
+  p.style.strokeDashoffset=length
+  p.style.visibility='hidden'
+  const matrix=p.getScreenCTM()
+  matrix.f+=scrollY
+  const at=f=>{
+   const q=p.getPointAtLength(length*f).matrixTransform(matrix)
+   return [q.x,q.y]
+  }
+  row.strokes.push({p,length,at})
+ }
+ function prepareRow(row){
+  let total=0,prev
+  for(const s of row.strokes){
+   s.from=prev
+   s.start=s.at(0)
+   s.liftAt=total
+   if(prev)total+=Math.min(155,24+Math.hypot(prev[0]-s.start[0],prev[1]-s.start[1])*.42)
+   s.begin=total
+   total+=Math.max(30,s.length)
+   s.end=total
+   prev=s.at(1)
+  }
+  row.duration=520+total*1.55
+  row.write=progress=>{
+   const cursor=total*progress
+   let tip
+   for(const s of row.strokes){
+    const f=clamp((cursor-s.begin)/(s.end-s.begin))
+    if(f!==s.last){
+     if(s.write)s.tip=s.write(f)
+     else{
+      s.p.style.visibility=f?'visible':'hidden'
+      s.p.style.strokeDashoffset=s.length*(1-f)
+     }
+     s.last=f
+    }
+    if(cursor<s.liftAt||cursor>s.end)continue
+    if(cursor<s.begin){
+     const k=(cursor-s.liftAt)/(s.begin-s.liftAt)
+     const t=k*k*(3-2*k),lift=Math.sin(Math.PI*k)
+     tip={point:[mix(s.from[0],s.start[0],t),mix(s.from[1],s.start[1],t)-10*lift],lift}
+    }else tip=s.write?s.tip:{point:s.at(f),lift:0}
+   }
+   return tip
+  }
+ }
+ // One continuous centerline, from the signature to the contact flourish.
+ const margin=Math.max(12,left*.46),loop=Math.min(32,left-margin-5)
+ const [sx,sy]=rest
+ let d=`M${sx} ${sy} C${sx-(sx-margin)*.6} ${sy} ${margin} ${sy} ${margin} ${sy+85}`
+ for(const section of all('main>section:not(#hero)')){
+  const h=section.querySelector('h2'),y=box(h).y-30
+  d+=` C${margin} ${y-130} ${margin-loop*.45} ${y-42} ${margin} ${y-16}
+       c${loop*.5} 26 ${loop*1.45} 17 ${loop} 4
+       c${-loop*.45} -13 ${-loop} 4 ${-loop} 37`
+  const measure=pathIn(lines,d)
+  const stop=measure.getTotalLength()
+  measure.remove()
+  excursions.push({stop,y:y+30,write:headingWriter(h),count:h.querySelectorAll('.letter').length})
+  if(section.id==='process')for(const s of all('.step')){
+   const b=box(s.querySelector('strong')),x=b.x+b.w/2,y=b.y+b.h/2
+   const row=markRow(y),w=b.w/2+8,h=b.h/2+4
+   stroke(row,pathIn(lines,`M${x+w*.6} ${y-h} C${x-1.9*w} ${y-h*1.3} ${x-1.45*w} ${y+1.6*h} ${x+w*.4} ${y+h} S${x+w*.24} ${y-h*1.55} ${x-w*.45} ${y-h*.8}`))
+   const svg=s.querySelector('svg')
+   svg.dataset.source??=svg.querySelector('path').getAttribute('d')
+   svg.replaceChildren()
+   for(const part of svg.dataset.source.match(/M[^M]+/g))stroke(row,pathIn(svg,part))
+  }
+  if(section.id==='work')for(const card of all('article')){
+   const {x,y}=box(card.querySelector('.tick'))
+   stroke(markRow(y+18),pathIn(lines,`M${x} ${y+18}q7 3 11 13q8 -19 26 -30`))
+  }
+  // Titles on the same visual row share a trip from the margin.
+  // Measure each first letter instead of the card so wrapping is respected.
+  for(const title of section.querySelectorAll('h3')){
+   const y=box(title.querySelector('.letter')).y
+   let row=excursions.find(item=>item.titles&&Math.abs(item.y-y)<10)
+   if(!row){
+    row={y,titles:true,strokes:[],count:0}
+    excursions.push(row)
+   }
+   const write=headingWriter(title)
+   const length=title.querySelectorAll('.letter').length*24
+   row.strokes.push({title,write,length,at:f=>write(f).point})
+  }
+  if(section.id==='proof')for(const year of all('.row small')){
+   const r=box(year);path(`M${r.x} ${r.y+r.h}q20 -4 45 -2`,.5)
+  }
+ }
+ const m=box($('#mail')),cx=m.x+m.w/2,cy=m.y+m.h/2
+ const rx=m.w/2+17,ry=m.h/2+15
+ d+=` C${margin} ${cy-20} ${cx-rx} ${cy-80} ${cx-rx} ${cy}
+      a${rx} ${ry} 0 1 0 ${2*rx} 0
+      a${rx} ${ry} 0 1 0 ${-2*rx} 0
+      C${cx-rx} ${cy+ry+25} ${cx-25} ${cy+ry+10} ${cx} ${cy+ry+42}
+      c-31 -18 -12 -36 0 -18c12 -22 33 -9 0 18`
+ route=pathIn(lines,d)
+ routeLength=route.getTotalLength()
+ route.style.strokeDasharray=routeLength+' '+routeLength
+ route.style.strokeDashoffset=routeLength
+ // Allocate scroll distance section by section so the writing stays in view.
+ const max=document.documentElement.scrollHeight-innerHeight
+ routeMax=Math.max(1,max-1)
+ // Duplicate distance keys hold the ink exactly at each loop during the detour.
+ distances=[{y:0,d:0}]
+ const reserve=Math.min(185,innerHeight*.24)
+ excursions.sort((a,b)=>a.y-b.y)
+ for(const row of excursions.filter(h=>h.strokes)){
+  let lo=0,hi=routeLength
+  for(let i=0;i<22;i++){
+   const mid=(lo+hi)/2
+   if(route.getPointAtLength(mid).y<row.y)lo=mid
+   else hi=mid
+  }
+  row.stop=hi
+  prepareRow(row)
+ }
+ // Keep stacked steps in view by sharing the available scroll space locally.
+ const centers=excursions.map(h=>h.y-innerHeight*.51)
+ for(const [i,h] of excursions.entries()){
+  const span=h.titles?Math.min(innerHeight*.29,100+h.strokes.length*27):
+   h.strokes?Math.min(innerHeight*.33,100+h.strokes.length*7):Math.min(innerHeight*.32,140+h.count*4)
+  const center=centers[i]
+  const leftEdge=i?(centers[i-1]+center)/2+10:0
+  const rightEdge=i+1<centers.length?(center+centers[i+1])/2-10:routeMax-reserve
+  h.end=Math.min(rightEdge,center+span/2)
+  h.begin=Math.max(leftEdge,h.end-span)
+  h.end=Math.min(rightEdge,h.begin+span)
+ }
+ // Keep the first excursion below the hero even on very tall displays.
+ const offset=Math.max(0,100-excursions[0].begin)
+ for(const h of excursions){
+  if(offset){
+   const scale=(routeMax-reserve-100)/(routeMax-reserve-100+offset)
+   h.begin=100+(h.begin+offset-100)*scale
+   h.end=100+(h.end+offset-100)*scale
+  }
+  distances.push({y:h.begin,d:h.stop},{y:h.end,d:h.stop})
+ }
+ distances.push({y:routeMax,d:routeLength})
+ let from=0,previous=0
+ for(let i=0;i<pieces.length;i++){
+  const p=pieces[i],next=pieces[i+1]
+  if(next&&(next.fn(0)[1]-p.fn(1)[1]<85||p.fn(1)[1]-innerHeight*.44>=max*.94))continue
+  const end=next?Math.max(previous,Math.min(max*.94,p.fn(1)[1]-innerHeight*.44)):max
+  const group=pieces.slice(from,i+1),sum=group.reduce((s,k)=>s+k.weight,0),unit=(end-previous)/sum
+  for(const item of group){item.a=previous;item.b=previous+=item.weight*unit;item.last=null}
+  from=i+1
+ }
+ // Measuring the end points above also paints them. Reset before the first frame.
+ for(const p of pieces){p.point=p.fn(0);p.last=0}
+ for(const h of excursions){h.tip=h.write(0);h.progress=0}
+
+ introWrite(done?1:0)
+ if(done){letterInk(8000);scrollPaint()}
+}
+let inkY=0,frameId=0,lastFrame=0
+function followScroll(now){
+ frameId=0
+ const dt=Math.min(40,Math.max(1,now-lastFrame))
+ lastFrame=now
+ const target=Math.max(0,scrollY)
+ const gap=target-inkY
+ // Follow normal wheel steps gradually, skipping distant offscreen sections on jumps.
+ const lag=Math.min(320,innerHeight*.38)
+ if(Math.abs(gap)>lag)inkY=target-Math.sign(gap)*lag
+ const distance=Math.abs(target-inkY)
+ const writing=excursions.find(h=>inkY>=h.begin&&inkY<=h.end)
+ const speed=writing?(writing.end-writing.begin)/(writing.duration||780+writing.count*24):1.25
+ const step=Math.min(distance*(1-Math.exp(-dt/130)),dt*Math.max(speed,distance/650))
+ inkY=distance<.15?target:inkY+Math.sign(gap)*step
+ scrollPaint()
+ if(inkY!==target)frameId=requestAnimationFrame(followScroll)
+}
+function onScroll(){
+ if(!done&&scrollY>0)finish()
+ if(!done)return
+ if(reduced){
+  cancelAnimationFrame(frameId);frameId=0;inkY=Math.max(0,scrollY);scrollPaint();return
+ }
+ if(!frameId){lastFrame=performance.now();frameId=requestAnimationFrame(followScroll)}
+}
+function scrollPaint(){
+ $('header').classList.toggle('scrolled',scrollY>30)
+ if(!done)return
+ lines.style.visibility=inkY>0||reduced?'visible':'hidden'
+ // The dash and nib share the same arc length, including when rewinding.
+ const i=distances.findIndex(k=>k.y>inkY)
+ const a=distances[i-1],b=distances[i]
+ const distance=reduced||i<1?routeLength:mix(a.d,b.d,(inkY-a.y)/(b.y-a.y))
+ route.style.strokeDashoffset=routeLength-distance
+ const q=route.getPointAtLength(distance)
+ let point=[q.x,q.y],lift=0,angle=mix(-38,-27,clamp(distance/180))
+ for(const h of excursions){
+  const f=reduced?1:clamp((inkY-h.begin)/(h.end-h.begin))
+  const enter=h.strokes ? .10 : .15,leave=h.strokes ? .82 : .75
+  const progress=clamp((f-enter)/(leave-enter))
+  if(h.progress!==progress){h.tip=h.write(progress);h.progress=progress}
+  if(f<=0||f>=1)continue
+  if(f<enter||f>leave){
+   const t=f<enter?f/enter:(1-f)/(1-leave)
+   point=travel(point,h.tip.point,t)
+   lift=Math.sin(Math.PI*t)
+   angle=mix(angle,0,t*t*(3-2*t))
+  }else{
+   point=h.tip.point;lift=h.tip.lift;angle=0
+  }
+ }
+ if(!draw&&!dipping)place([point[0],point[1]-scrollY],lift,angle)
+ // Section details reveal independently and never take control of the pen.
+ for(const p of pieces){
+  const f=reduced||inkY>=routeMax?1:clamp((inkY-p.a)/Math.max(.001,p.b-p.a))
+  if(p.last!==f){p.fn(f);p.last=f}
+ }
+}
+function finish(){
+ if(done||!introWrite)return
+ done=true;introWrite(1);letterInk(8000);document.body.classList.add('ready');scrollPaint()
+}
+function travel(a,b,f){
+ const k=f*f*(3-2*f)
+ return [mix(a[0],b[0],k),mix(a[1],b[1],k)-28*Math.sin(Math.PI*f)]
+}
+function intro(now){
+ if(done)return
+ start??=now
+ const ms=(now-start)/1.22
+ if(ms>=8150||scrollY||reduced)return finish()
+ if(ms>=7800){
+  const f=(ms-7800)/350
+  place(rest,0,-38*f)
+  requestAnimationFrame(intro);return
+ }
+ const t=box(title),map=p=>[t.x+p[0]*t.w/760,t.y+p[1]*t.h/300]
+ const a=introWrite(clamp((ms-700)/1100))
+ if(ms<700)place(travel([innerWidth+60,0],a,ms/700),1)
+ else if(ms<1800)place(a,0,4*Math.sin(ms/85))
+ else if(ms<2250)place(travel(a,map(strokes[0][0]),(ms-1800)/450),1)
+ else{
+  const tip=map(letterInk(ms))
+  const i=times.findIndex(([at])=>at>ms)
+  const end=i>0?times[i-1][0]+times[i-1][1]:7800
+  if(ms>end)place(travel(tip,map(strokes[i][0]),(ms-end)/(times[i][0]-end)),1)
+  else place(tip,0,4*Math.sin(ms/140))
+ }
+ requestAnimationFrame(intro)
+}
+function applyInk(c){
+ ink=c;document.documentElement.style.setProperty('--ink',ink)
+ $('#choice').textContent=Object.keys(inks).find(k=>inks[k]===ink)
+ all('#colors button').forEach(b=>b.setAttribute('aria-pressed',inks[b.title]===ink))
+ if(done)letterInk(8000)
+ try{localStorage.setItem('gel',ink)}catch{}
+}
+function menu(open){palette.hidden=!open;bottle.setAttribute('aria-expanded',open)}
+function dip(c){
+ menu(false);bottle.focus({preventScroll:true})
+ if(reduced)return applyInk(c)
+ dipping=true
+ const begin=performance.now(),origin=current,r=$('#mouth').getBoundingClientRect(),mouth=[r.x+r.width/2,r.y+r.height/2]
+ let changed=false
+ function frame(now){
+  const t=(now-begin)/1200
+  if(t>=1){if(!changed)applyInk(c);dipping=false;scrollPaint();return}
+  if(t<.4)place(travel(origin,mouth,t/.4),1)
+  else if(t<.6){
+   place(mouth,1-Math.sin((t-.4)*Math.PI*5))
+   if(t>=.49&&!changed){
+    changed=true;applyInk(c)
+    $('#drop').animate([{opacity:1},{opacity:0}],550)
+    $('#ripple').animate([{opacity:1,rx:'2px'},{opacity:0,rx:'19px'}],450)
+   }
+  }else{if(!changed){applyInk(c);changed=true}place(travel(mouth,origin,(t-.6)/.4),1)}
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+for(const [name,c] of Object.entries(inks)){
+ const btn=document.createElement('button');btn.title=name;btn.setAttribute('aria-label',name);btn.style.background=c;btn.onclick=()=>dip(c);$('#colors').append(btn)
+}
+applyInk(ink)
+bottle.onclick=()=>{if(!dipping){finish();menu(palette.hidden)}}
+document.addEventListener('click',e=>{if(!e.target.closest('#station'))menu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);bottle.focus({preventScroll:true})}})
+hero.onpointerdown=e=>{
+ if(e.target.closest('a,button')||e.pointerType==='touch'||e.button||dipping)return
+ finish();hero.setPointerCapture(e.pointerId)
+ draw=pathIn($('#scribble'),'M'+e.clientX+' '+(e.clientY+scrollY)+'l.1 0')
+ draw.style.cssText='fill:none;stroke:'+ink+';stroke-width:3;stroke-linecap:round;stroke-linejoin:round'
+ $('#clear').hidden=false;place([e.clientX,e.clientY])
+}
+hero.onpointermove=e=>{
+ if(!draw)return
+ draw.setAttribute('d',draw.getAttribute('d')+' L'+e.clientX+' '+(e.clientY+scrollY));place([e.clientX,e.clientY])
+}
+hero.onlostpointercapture=()=>{draw=null;scrollPaint()}
+$('#clear').onclick=()=>{$('#scribble').replaceChildren();$('#clear').hidden=true}
+Promise.all(['36px Hand','50px Book','italic 50px Book','500 17px Body','700 16px Body'].map(f=>document.fonts.load(f).catch(()=>[]))).then(()=>document.fonts.ready).then(()=>{
+ layout();scrollPaint()
+ all('.fade').forEach((el,i)=>el.style.transitionDelay=(reduced?0:i*.11)+'s')
+ requestAnimationFrame(intro)
+ addEventListener('scroll',onScroll,{passive:true})
+ if(scrollY>0)onScroll()
+ addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(layout,100)})
+})
+</script></html>
