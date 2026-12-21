@@ -2,6 +2,13 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+ history.scrollRestoration='manual'
+ if(location.hash)history.replaceState(history.state,'',location.href.split('#')[0])
+ window.scrollTo(0,0)
+}
+</script>
 <title>Harshavardhan Patil — Applied AI & Full-Stack Developer</title>
 <meta name="description" content="A handwritten portfolio of AI products, voice agents and web apps by Harshavardhan Patil in Pune.">
 <style>
@@ -31,7 +38,7 @@ nav a:hover:after{transform:scaleX(1) rotate(-2deg)}
 .solid:hover{background:var(--ink);border-color:var(--ink)}
 html{scrollbar-gutter:stable}
 #hero{position:relative;overflow:hidden;grid-template-columns:100%;min-height:100svh;display:grid;justify-items:center;align-content:center;text-align:center;padding:94px 0 110px;user-select:none}
-#hello,.hand,h2,h3,.hint,#dip,small{font:normal 36px/1.05 Hand,cursive;color:var(--ink)}
+#hello,.hand,h2,h3,.hint,small{font:normal 36px/1.05 Hand,cursive;color:var(--ink)}
 #hello{transform:rotate(-3deg);margin-bottom:-.6em}
 #title{width:min(880px,90vw,98svh);aspect-ratio:760/300;height:auto;pointer-events:none}
 h1{font:normal clamp(31px,3.6vw,51px)/1.1 Book,serif;margin:12px 16px;letter-spacing:-.025em}
@@ -41,16 +48,8 @@ h1 i{color:var(--ink)}
 .hint{position:absolute;bottom:24px;font-size:21px;color:var(--mute)}
 #scribble,#lines{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2;overflow:hidden;color:var(--ink)}
 #scribble{height:100%}
-#pen{pointer-events:none;position:fixed;top:0;left:0;width:36px;height:246px;transform-origin:50% 100%;z-index:6;will-change:transform;visibility:hidden}
-#station{position:fixed;bottom:22px;right:3.6vw;z-index:5;text-align:center}
-#bottle{width:94px;display:block;transform:rotate(6deg);color:var(--ink);filter:drop-shadow(4px 7px 4px #25170042);transition:transform .25s}
-#bottle:hover{transform:rotate(-3deg) translateY(-4px)}
-#dip{position:absolute;right:93%;bottom:20%;width:90px;transform:rotate(-10deg);font-size:23px}
-#station:has(#palette:not([hidden])) #dip{visibility:hidden}
-#palette{position:absolute;right:0;bottom:113%;padding:16px;background:var(--paper);box-shadow:0 6px 28px #30291b26;border:1px solid #d7cfbe;border-radius:18px;width:234px;font-size:14px}
-#colors{display:flex;justify-content:space-between;margin-top:10px}
-#colors button{border-radius:50%;width:30px;height:30px;outline-offset:3px}
-[aria-pressed=true]{outline:1px solid black}
+#pen{pointer-events:none;position:fixed;top:0;left:0;width:36px;height:246px;transform-origin:0 0;z-index:6;will-change:transform;visibility:hidden}
+#penCap{position:fixed;left:0;top:0;pointer-events:none;z-index:7;transform-origin:0 0;filter:drop-shadow(2px 4px 3px #21150145)}
 #clear{color:var(--mute);text-decoration:underline;margin-left:12px}
 main>section:not(#hero),footer{width:min(78%,1030px);margin:auto;padding:135px 0 30px;scroll-margin-top:12px}
 h2{font-size:clamp(45px,5.5vw,78px);letter-spacing:-.035em;max-width:820px;margin:0 0 44px;transform:rotate(-1deg)}
@@ -64,36 +63,38 @@ small{font-size:23px}
 .step svg{width:58px;height:58px;margin-left:33px;vertical-align:middle}
 .step p{margin:5px 0}
 .grid{grid-template-columns:1fr 1fr;gap:42px}
-article{background:#fbf8f1;border:1px solid #d5ccbc;padding:24px;box-shadow:2px 5px 8px #533e1710;position:relative}
+article{display:flex;flex-direction:column;background:#fbf8f1;border:1px solid #d5ccbc;padding:24px;box-shadow:2px 5px 8px #533e1710;position:relative}
 .art{background:repeating-linear-gradient(transparent 0 25px,#1836a315 25px 26px);display:grid;place-items:center;height:190px;margin-bottom:18px}
 .art svg{height:155px;width:100%;transition:transform .4s;filter:url(#rough)}
 article:hover .art svg{transform:rotate(-4deg) scale(1.08)}
-article p{min-height:3.1em;margin:12px 0}
+article p{margin:12px 0 18px}
+.stack{margin-top:auto;padding:12px 0;border-top:1px solid #ded7c9;color:#575248;font-size:15px;font-weight:700}
+article h3{font-size:clamp(27px,3.45vw,36px)}
 article a,footer a{font-weight:700;font-size:15px;border-bottom:1px solid}
 article a{margin-right:18px}
 .tick{position:absolute;right:16px;top:12px;width:36px;height:36px}
 .row{justify-content:start;padding:24px 0;border-top:1px solid #ada697}
-.row strong{font:normal 31px Book;min-width:34%}
+.row strong{font:normal 31px/1.1 Hand;color:var(--ink);min-width:34%}
 .row p{margin:0;max-width:510px}
 #proof{position:relative}
 #seal{position:absolute;right:0;top:118px;width:100px;transform:rotate(-14deg);filter:drop-shadow(2px 4px 3px #40231355)}
-#contact{text-align:center;padding:190px 0 140px!important}
+#contact{text-align:center;padding:190px 0 120px!important}
+#pen{overflow:visible}
+
 #contact h2{margin:0 auto 62px}
 #mail{font-size:20px;padding:18px 32px}
 footer{border-top:1px solid #ada697;padding:30px 0 100px!important;flex-wrap:wrap;justify-content:center}
 .fade{visibility:hidden;opacity:0;transition:opacity .45s}
 .ready .fade{visibility:visible;opacity:1}
 .word{display:inline-block;white-space:nowrap}
-#hello:not([aria-label]),h2:not([aria-label]),h3:not([aria-label]){visibility:hidden}
+#hello:not([aria-label]),h2:not([aria-label]),h3:not([aria-label]),.row strong:not([aria-label]){visibility:hidden}
 .letter{display:inline-block;opacity:0}
 @media(max-width:1000px){nav{display:none}#steps{grid-template-columns:1fr 1fr}#pen{height:190px;width:28px}.grid{gap:20px}#seal{width:75px;top:70px}}
 @media(max-width:720px){
 #hello{font-size:28px;margin-bottom:0}
-#title{width:92vw}
+#title{width:min(92vw,100% - 64px)}
 #hero p{font-size:16px}
 .hint{max-width:68%;font-size:17px;bottom:36px;left:5%}
-#station{right:12px;bottom:10px}
-#bottle{width:63px}#dip{bottom:100%;right:0;font-size:18px}
 #pen{width:22px;height:150px}
 header{padding:15px 5vw}.brand{font-size:26px}.pill{padding:11px 16px;font-size:14px;gap:8px}
 main>section:not(#hero),footer{width:82%;padding-top:110px}
@@ -106,7 +107,43 @@ article{padding:17px}h3{font-size:30px}
 #mail{font-size:16px}
 footer{gap:16px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:850px){.hint{left:4%;max-width:calc(96% - 132px)}}
+@media(max-width:720px){.hint{max-width:calc(96% - 104px);bottom:18px}}
+@media(prefers-reduced-motion:reduce){#penCap{display:none}*{transition:none!important}}
+.trail-link{display:inline-block;margin-top:20px;font:26px Hand;color:var(--ink)}
+#library h2 svg{width:.84em;vertical-align:middle}
+#filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+#filters button,#more{border:1.5px solid var(--ink);border-radius:45% 52% 48% 41% / 55% 47% 52% 46%;font:22px Hand;color:var(--ink);padding:5px 18px}
+#filters [aria-pressed=true],#filters button:hover,#more:hover{background:var(--ink);color:var(--paper)}
+#board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 26px;padding:20px 8px}
+.note{background:#fffcf6;box-shadow:1px 4px 9px #47361220,0 1px 1px #47361230;padding:14px;text-align:left;position:relative;transform:rotate(var(--angle));display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.note:before{content:"";position:absolute;top:-12px;left:34%;width:32%;height:27px;background:repeating-linear-gradient(45deg,#c7b58355 0 2px,transparent 2px 5px),#eee0b9bb;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,97% 30%,100% 55%,97% 78%,100% 100%,0 100%,3% 65%,0 44%,3% 20%)}
+.preview{aspect-ratio:4/3;display:grid;place-content:center;justify-items:center;background:var(--wash);color:var(--ink);font:500 13px Body;gap:10px}
+.preview svg{width:84px;height:84px}
+img.preview{display:block;width:100%;object-fit:cover}
+.cert-name{font:29px/1.1 Hand;color:var(--ink);padding-right:32px;margin-top:7px}
+#detail .cert-name,#detail .issuer,#detail .issued{display:block;margin-bottom:8px}
+.issuer{font:700 12px Body;letter-spacing:.1em;text-transform:uppercase}
+.issued{font:500 14px Body;color:var(--mute)}
+.checkmark{position:absolute;right:12px;bottom:18px;width:34px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round}
+.verified{position:absolute;width:43px;right:12px;top:15px}
+#more{margin:20px auto}#more:not([hidden]){display:block}
+#viewer{width:min(94vw,1050px);max-height:92dvh;border:0;background:var(--paper);color:var(--black);padding:48px 28px 24px;box-shadow:0 20px 70px #201e1960}
+#viewer::backdrop{background:#231f19a8}
+#detail{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:28px}
+#detail img{width:100%;max-height:65dvh;object-fit:contain}
+#detail .cert-name{font-size:36px}
+#dismiss{position:absolute;top:5px;right:16px;font-size:30px}
+.pager{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:20px}
+.pager button{font-size:26px;padding:0 10px}
+@media(max-width:1000px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ #board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:10px;gap:20px;padding:24px 10px}
+ .note{flex:0 0 89%;scroll-snap-align:start}
+ #filters{gap:8px}#filters button{font-size:19px;padding:5px 12px}
+ #detail{grid-template-columns:1fr;gap:10px}#viewer{padding:42px 18px 16px}
+ #detail img{max-height:40dvh}
+}
 </style>
 <header class="fade"><a href="#hero" class="brand">Harshavardhan<b>.</b></a>
 <nav><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#proof">Achievements</a><a href="#contact">Contact</a></nav>
@@ -133,33 +170,24 @@ footer{gap:16px}
 <text x="50" y="62" text-anchor="middle" fill="#7e1009" stroke="#ea5b4b" stroke-width=".6" style="font:italic 40px Book">HP</text></svg>
 <div class="row"><small>2026</small><strong>Registered design patent</strong><p>Co-inventor of the Hybrid Non-Intrusive Load Monitoring System. Indian design no. 520474-001.</p></div>
 <div class="row"><small>2026</small><strong>AICTE AI-ML internship</strong><p>Completed a ten-week virtual internship with AICTE and EduSkills.</p></div>
-<div class="row"><small>2024</small><strong>TechFieasta finalist</strong></div></section>
-<section id="contact"><h2>let's build something.</h2><a class="pill solid" id="mail" href="mailto:Patilharshavardhan554@gmail.com">Get in touch ↗</a></section>
+<div class="row"><small>2024</small><strong>TechFiesta finalist</strong><p>Reached the finals of PICT's international hackathon with Rootoria, a farm-to-table supply chain idea that cuts out middlemen, so farmers earn fair prices and customers get fresher produce.</p></div>
+<a class="trail-link" href="#library">see all certificates ↓</a></section>
+<section id="library"><h2>the paper trail</h2>
+<div id="filters" role="group" aria-label="Filter certificates"></div>
+<div id="board"></div><p id="empty" role="status" hidden>No course certificates added yet.</p>
+<button id="more" hidden aria-controls="board">show all</button>
+</section>
+<dialog id="viewer" aria-labelledby="cert-title">
+<button id="dismiss" aria-label="Close certificate" autofocus>×</button>
+<div id="detail" aria-live="polite"></div>
+<div class="pager"><button id="prev" aria-label="Previous certificate">←</button><span id="counter"></span><button id="next" aria-label="Next certificate">→</button></div>
+</dialog>
+<section id="contact"><h2>let's build something.</h2><a class="pill solid" id="mail" href="mailto:Patilharshavardhan554@gmail.com">Get in touch ↗</a>
+</section>
 </main>
 <footer><a href="mailto:Patilharshavardhan554@gmail.com">Email</a><a href="https://github.com/harshavardhanPatil09">GitHub ↗</a><a href="https://www.linkedin.com/in/harshavardhan-patil-868a8a339/">LinkedIn ↗</a><a href="Harshavardhan-Patil.pdf" download>Download résumé ↓</a><a href="#hero">Back to top ↑</a></footer>
 <svg id="lines" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
-<div id="station" class="fade">
-<div id="palette" hidden><span id="choice" aria-live="polite"></span><div id="colors"></div></div>
-<button id="bottle" aria-label="Choose gel ink" aria-controls="palette" aria-expanded="false">
-<span id="dip">dip me ↘</span>
-<svg viewBox="0 0 100 106" style="display:block">
-<defs>
-<linearGradient id="glass"><stop stop-color="#433b32"/><stop offset=".08" stop-color="#eee"/><stop offset=".15" stop-color="#a5a299"/><stop offset=".28" stop-color="white"/><stop offset=".56" stop-color="#989791"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#38352e"/></linearGradient>
-<linearGradient id="shine"><stop stop-opacity=".8"/><stop offset=".14" stop-color="white" stop-opacity=".38"/><stop offset=".2" stop-opacity=".1"/><stop offset=".76" stop-opacity=".44"/><stop offset=".84" stop-color="white" stop-opacity=".23"/><stop offset=".9" stop-opacity=".56"/><stop offset="1"/></linearGradient>
-<filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter>
-<path id="jar" d="M10 48Q50 66 90 48L89 87Q46 105 11 87Z"/>
-</defs>
-<path d="M26 26L5 39Q1 42 4 90Q50 116 96 90Q99 42 95 39L74 26V13H26Z" fill="url(#glass)" stroke="#57524e"/>
-<path d="M5 42Q50 66 95 42L93 90Q50 112 7 90Z" fill="url(#shine)"/>
-<g fill="currentColor"><use href="#jar"/><ellipse cx="50" cy="47" rx="40" ry="9"/><ellipse cx="50" cy="29" rx="25" ry="10"/></g>
-<use href="#jar" fill="url(#shine)"/>
-<path d="M26 12V30Q50 41 74 30V12" fill="url(#shine)" stroke="#342c2b"/>
-<ellipse cx="50" cy="13" rx="27" ry="11" fill="url(#glass)" stroke="#413d3b"/>
-<ellipse cx="50" cy="13" rx="22" ry="8" fill="#101019"/>
-<ellipse id="mouth" cx="50" cy="15" rx="20" ry="5" fill="currentColor"/>
-<ellipse id="ripple" cx="50" cy="15" rx="12" ry="3" fill="none" stroke="white" opacity="0"/>
-<path d="M9 41L24 34M13 55v26M29 10q6-5 16-5M24 93l20 4" fill="none" stroke="white" stroke-width="2" opacity=".85"/>
-</svg></button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter></defs></svg>
 <svg id="pen" preserveAspectRatio="xMidYMax meet" viewBox="0 0 44 300" aria-hidden="true">
 <defs>
 <linearGradient id="navy"><stop stop-color="#02040b"/><stop offset=".13" stop-color="#0d2042"/><stop offset=".27" stop-color="#324a70"/><stop offset=".32" stop-color="#8393b0"/><stop offset=".37" stop-color="#233555"/><stop offset=".55" stop-color="#0c1930"/><stop offset=".86" stop-color="#010308"/><stop offset="1" stop-color="#172546"/></linearGradient>
@@ -173,30 +201,33 @@ footer{gap:16px}
 <path fill="url(#navy)" d="M2 177Q0 56 7 13Q9 1 22 1T37 13Q44 56 42 177Z"/>
 <path fill="url(#gold)" d="M2 169H42V181H2ZM2 164H42V167H2ZM4 241H40V247H4ZM6 16H38V21H6Z"/>
 <path fill="url(#gold)" stroke="#402706" stroke-width=".6" d="M13 17Q16 10 23 17L20 105Q17 113 13 105Z"/><circle cx="16.5" cy="104" r="4" fill="url(#gold)"/>
-<circle id="drop" cx="22" cy="296" r="3.6" fill="var(--ink)" opacity="0"/><circle cx="22" cy="298" r="1.8" fill="var(--ink)"/>
+<circle cx="22" cy="298" r="1.8" fill="var(--ink)"/>
+</svg>
+<svg id="penCap" viewBox="0 179 44 136" aria-hidden="true">
+ <path fill="url(#navy)" d="M0 179H44V286Q44 315 22 315T0 286Z"/>
+ <path fill="url(#gold)" d="M0 179H44V190H0ZM0 193H44V196H0ZM2 300H42V304H2Z"/>
+<ellipse cx="22" cy="180" rx="21" ry="1" fill="#302008"/>
 </svg>
 <script>
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const hero=$('#hero'),pen=$('#pen'),title=$('#title'),hello=$('#hello'),lines=$('#lines'),bottle=$('#bottle'),palette=$('#palette')
-const inks={'Classic Blue Gel':'#1836A3','Black Gel':'#171717','Purple Gel':'#6536C7','Green Gel':'#087F5B','Red Gel':'#C62828'}
-let ink=Object.values(inks)[0]
-try{const saved=localStorage.getItem('gel');if(Object.values(inks).includes(saved))ink=saved}catch{}
+const hero=$('#hero'),pen=$('#pen'),title=$('#title'),hello=$('#hello'),lines=$('#lines')
+const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()
 const skills=['AI-integrated web apps','Full-stack development','REST APIs (FastAPI)','LLM agents','Voice AI','Machine learning','Cross-platform apps']
 const steps=[
- ['Listen','Understand the problem.','M6 6H51V37H27L13 50V37H6Z M16 18H41M16 26H32'],
- ['Prototype','Test the idea fast.','M21 40C21 30 10 29 11 17C12 -2 45 -3 46 17C47 29 36 30 36 40Z M21 46H36M25 52H32M28 39V23L21 18M28 23L35 18'],
- ['Build','Clean, secure code.','M16 12L3 27L16 41M40 12L53 27L40 41M34 5L22 50'],
- ['Ship','Deploy and iterate.','M3 20L53 3L38 50L24 34L15 44L16 27Z M16 27L53 3L24 34']]
+ ['Listen','I ask users to walk me through the last time something went wrong.','M6 6H51V37H27L13 50V37H6Z M16 18H41M16 26H32'],
+ ['Prototype','I bring a working demo so we can point to what needs changing.','M21 40C21 30 10 29 11 17C12 -2 45 -3 46 17C47 29 36 30 36 40Z M21 46H36M25 52H32M28 39V23L21 18M28 23L35 18'],
+ ['Build','I build typed APIs, test access controls and check models against unseen data.','M16 12L3 27L16 41M40 12L53 27L40 41M34 5L22 50'],
+ ['Ship','I deploy early, measure what slows people down and fix it.','M3 20L53 3L38 50L24 34L15 44L16 27Z M16 27L53 3L24 34']]
 const projects=[
- ['AeroPredict','Estimate a jet engine’s remaining life from NASA sensor data and explore which readings influenced the prediction.','AeroPredict','M20 68L184 14L128 121L93 84L58 105L66 76Z M66 76L184 14L93 84M58 105L93 84M22 104L5 114M65 115L47 126'],
- ['BioPhyto','Import lab data, compare plant growth across batches and export bioassay reports.','Biopytho','M77 9H123V19H77Z M84 20V53L45 110Q42 122 58 122H142Q158 122 155 110L116 53V20M63 84Q80 75 100 84T137 84M100 102V57Q56 59 44 20Q96 21 100 57Q103 9 162 6Q151 54 100 57M69 39L100 57L137 26M75 95H89M67 106H82'],
- ['Antigravity Voice','Speak Hindi or Hinglish with a local-first assistant that remembers earlier turns and streams its replies.','End-to-End-voice-for-INDIA','M77 26A23 23 0 0 1 123 26V64A23 23 0 0 1 77 64Z M62 54V65A38 38 0 0 0 138 65V54M100 103V124M75 124H125M77 32H91M77 43H91M77 54H91M44 33V80M29 20V91M14 45V66M156 33V80M171 20V91M186 45V66'],
- ['FinFlow','Track spending and savings offline, then ask an AI assistant questions about your budget.','Shreyasnalle/FinFlow','M22 38L139 6L148 38M22 38H171V118H22Z M176 61H127Q109 78 127 95H176Z M140 78a4 4 0 1 0 .1 0M37 99L60 74L72 83L100 54M82 54H100V72'],
- ['PowerPilot','An agent that balances electrical loads in smart buildings.','PowerPilot','M13 64L99 5L187 64M36 50V121H164V50M102 37L70 82H98L90 112L130 63H101Z'],
- ['Smart Inventory System','Manage stock, create bills and review sales in a Java desktop app backed by MySQL.','SmartInventroySystem','M26 32L99 5L174 32V97L99 125L26 97Z M26 32L99 62L174 32M99 62V125M55 21L130 49V77L147 70V42L72 15M41 79L71 92M41 88L62 97']]
+ ["AeroPredict","Predicts how long a jet engine will last and shows which sensor readings drove the estimate. Compare predictions with actual results across all four NASA C-MAPSS datasets.","PyTorch · XGBoost · FastAPI · React",'AeroPredict','M20 68L184 14L128 121L93 84L58 105L66 76Z M66 76L184 14L93 84M58 105L93 84M22 104L5 114M65 115L47 126'],
+ ["BioPhyto","Lab teams import Excel batches, compare plant growth on dashboards and export PDF reports. Secure sign-in keeps each user’s records private.","React · FastAPI · PostgreSQL",'Biopytho','M77 9H123V19H77Z M84 20V53L45 110Q42 122 58 122H142Q158 122 155 110L116 53V20M63 84Q80 75 100 84T137 84M100 102V57Q56 59 44 20Q96 21 100 57Q103 9 162 6Q151 54 100 57M69 39L100 57L137 26M75 95H89M67 106H82'],
+ ["Antigravity Voice","Speak in Hindi or Hinglish and hear a voice reply. Speech recognition, response generation and speech synthesis all run on the device.","Pipecat · Faster-Whisper · Qwen 2.5 · Kokoro",'End-to-End-voice-for-INDIA','M77 26A23 23 0 0 1 123 26V64A23 23 0 0 1 77 64Z M62 54V65A38 38 0 0 0 138 65V54M100 103V124M75 124H125M77 32H91M77 43H91M77 54H91M44 33V80M29 20V91M14 45V66M156 33V80M171 20V91M186 45V66'],
+ ["FinFlow","Track spending offline and ask an AI assistant about your budget. It has 16 specialised finance skills.","Flutter · FastAPI · LangChain · Groq",'Shreyasnalle/FinFlow','M22 38L139 6L148 38M22 38H171V118H22Z M176 61H127Q109 78 127 95H176Z M140 78a4 4 0 1 0 .1 0M37 99L60 74L72 83L100 54M82 54H100V72'],
+ ["PowerPilot","A dashboard for balancing electrical loads in smart buildings. It shows peak demand and flags unusual usage. The idea inspired my registered design.","HTML · CSS · JavaScript",'PowerPilot','M13 64L99 5L187 64M36 50V121H164V50M102 37L70 82H98L90 112L130 63H101Z'],
+ ["Inventory Manager","A desktop app for checking stock, creating bills and reviewing sales, with inventory records stored in MySQL.","Java · Swing · MySQL",'SmartInventroySystem','M26 32L99 5L174 32V97L99 125L26 97Z M26 32L99 62L174 32M99 62V125M55 21L130 49V77L147 70V42L72 15M41 79L71 92M41 88L62 97']]
 $('#skills').innerHTML=skills.map(x=>'<span>'+x+'</span>').join('')
 $('#steps').innerHTML=steps.map(([t,d,path],i)=>`<div class="step"><strong>0${i+1}</strong><svg viewBox="0 0 58 58" stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"><path d="${path}"/></svg><h3>${t}</h3><p>${d}</p></div>`).join('')
-$('.grid').innerHTML=projects.map(([t,d,url,path],i)=>`<article><div class="tick"></div><div class="art"><svg viewBox="0 0 200 135" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg></div><h3>${t}</h3><p>${d}</p><a href="https://github.com/${url.includes('/')?url:'harshavardhanPatil09/'+url}">View code ↗</a>${i===1?'<a href="https://biopytho.vercel.app">Live demo ↗</a>':''}</article>`).join('')
+$('.grid').innerHTML=projects.map(([t,d,stack,url,path],i)=>`<article><div class="tick"></div><div class="art"><svg viewBox="0 0 200 135" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="${path}"/></svg></div><h3>${t}</h3><p>${d}</p><div class="stack">${stack}</div><div><a href="https://github.com/${url.includes('/')?url:'harshavardhanPatil09/'+url}">View code ↗</a>${i===1?'<a href="https://biopytho.vercel.app">Live demo ↗</a>':''}</div></article>`).join('')
 const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const coarse=matchMedia('(pointer:coarse)').matches
@@ -256,7 +287,74 @@ const split=el=>{
  const label=el.textContent;el.setAttribute('aria-label',label)
  el.innerHTML=label.split(' ').map(w=>'<span aria-hidden="true" class="word">'+[...w].map(c=>'<span class="letter">'+c+'</span>').join('')+'</span>').join(' ')
 }
-;[hello,...all('h2,h3')].forEach(split)
+;[hello,...all('h2,h3,.row strong')].forEach(split)
+
+const ribbon='M21 32L12 56L24 51L30 60L35 39L45 58L48 48L59 51L45 29 M52 22A19 19 0 1 1 14 22A19 19 0 1 1 52 22 M33 11L36 18L44 19L38 25L40 33L33 29L26 33L28 25L22 19L30 18Z'
+$('#library h2').insertAdjacentHTML('beforeend',' <svg aria-hidden="true" viewBox="0 0 66 65" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linejoin="round"><path d="'+ribbon+'"/></svg>')
+const categories=['all','patent & research','internships','hackathons','courses']
+const symbols=[ribbon,'M32 44C32 32 14 30 16 16Q20 -2 36 4Q61 12 43 32L39 44H25L22 34 M26 51H39M29 57H36 M32 41V21L25 15M32 21L40 15','M6 20H58V53H6Z M23 20V11H41V20 M6 30Q32 44 58 30 M28 34H36V41H28Z','M22 15L5 32L22 47M43 15L60 32L43 47M38 7L26 56','M32 18Q20 8 4 12V49Q20 45 32 54Q44 45 60 49V12Q44 8 32 18V54']
+const washes=['#ede8de','#eee3c9','#dfe7ee','#f1ded5','#dfe9dc']
+// Design previews only. Use redacted 4:3 thumbnails and public-safe full scans.
+// Replace samples with {title,issuer,date,sortDate,category,takeaway,thumb,image,alt,verify,verified}.
+const certificates=[1,2,3,4,4,2,3,4].map((category,i)=>({
+ category,title:['','Research','Internship','Hackathon','Course'][category]+' certificate',
+ issuer:'Issuer pending',date:'Date pending',sortDate:'',sample:true,
+ takeaway:'This is a design preview. A short note about the work will appear here.'
+}))
+const board=$('#board'),viewer=$('#viewer'),more=$('#more')
+let category=0,expanded=false,filtered=[],selected=0
+function preview(item,large=false){
+ const src=large?item.image:item.thumb
+ if(src)return '<img class="'+(large?'':'preview')+'" src="'+src+'" alt="'+item.alt+'" loading="lazy">'
+ return '<span class="preview" style="--wash:'+washes[item.category]+'"><svg aria-hidden="true" viewBox="0 0 66 65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+symbols[item.category]+'"/></svg>Sample preview</span>'
+}
+function metadata(item,large=false){
+ return '<span class="cert-name" '+(large?'id="cert-title"':'')+'>'+item.title+'</span><span class="issuer">'+item.issuer+'</span><span class="issued">'+item.date+'</span>'
+}
+function showCertificate(i){
+ selected=(i+filtered.length)%filtered.length
+ const item=filtered[selected]
+ $('#detail').innerHTML=preview(item,true)+'<div>'+metadata(item,true)+'<p>'+item.takeaway+'</p>'+(item.verify?'<a class="trail-link" href="'+item.verify+'" target="_blank" rel="noopener">Verify credential ↗</a>':'')+'</div>'
+ $('#counter').textContent=(selected+1)+' / '+filtered.length
+ $('#prev').disabled=$('#next').disabled=filtered.length<2
+ if(!viewer.open)viewer.showModal()
+}
+$('#dismiss').onclick=()=>viewer.close()
+$('#prev').onclick=()=>showCertificate(selected-1)
+$('#next').onclick=()=>showCertificate(selected+1)
+viewer.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showCertificate(selected+(e.key==='ArrowRight'?1:-1))}
+}
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+function renderBoard(refresh=true){
+ filtered=certificates.filter(c=>!category||category===c.category).sort((a,b)=>b.sortDate.localeCompare(a.sortDate))
+ all('#filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===category))
+ board.replaceChildren()
+ board.scrollLeft=0
+ filtered.slice(0,expanded?filtered.length:6).forEach((item,i)=>{
+  const card=document.createElement('button')
+  card.className='note'
+  card.style.setProperty('--angle',[-1.5,1.2,-.7,1.7,-1.1,.8][i%6]+'deg')
+  card.innerHTML=preview(item)+metadata(item)+'<svg class="checkmark" aria-hidden="true" viewBox="0 0 40 36"><path d="M3 19Q10 21 13 31Q24 9 37 3"/></svg>'
+  if(item.verified&&item.verify&&!item.sample)card.insertAdjacentHTML('beforeend','<svg class="verified" aria-label="Verified" viewBox="0 0 100 100"><use href="#seal"/></svg>')
+  card.onclick=()=>showCertificate(i)
+  board.append(card)
+ })
+ more.hidden=filtered.length<=6
+ more.textContent=expanded?'show fewer':'show all ('+filtered.length+')'
+ more.setAttribute('aria-expanded',expanded)
+ $('#empty').hidden=!!filtered.length
+ if(refresh){layout();onScroll()}
+}
+categories.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{category=i;expanded=false;renderBoard()}
+ $('#filters').append(b)
+})
+more.onclick=()=>{expanded=!expanded;renderBoard();if(!expanded)$('#library').scrollIntoView({block:'start'})}
+renderBoard(false)
+
 function writer(el){
  el.querySelectorAll('.letter').forEach(c=>c.style.transform='none')
  const chars=[...el.querySelectorAll('.letter')],pos=chars.map(box)
@@ -270,12 +368,54 @@ function writer(el){
   return [p.x+p.w*(progress-i)-.45*r*Math.sin(progress*3),p.y+p.h*.58+r*Math.cos(progress*3)]
  }
 }
-let excursions=[],route,routeLength,routeMax,distances,pieces=[],introWrite,done=false,start,draw=null,dipping=false,current=[0,0],rest=[0,0],timer
+let excursions=[],route,routeLength,routeMax,distances,introWrite,done=false,start,draw=null,rest=[0,0],timer
+const parkSpan=64
+let marginX=0
+const cap=$('#penCap')
+const ease=t=>t*t*(3-2*t)
+function dockPoint(){
+ return [document.documentElement.clientWidth-(innerWidth<=720?27:52),innerHeight-(innerWidth<=720?28:44)]
+}
+function positionCap(closed,pose){
+ const scale=Math.min(pen.clientHeight/300,pen.clientWidth/44)
+ const [x,y]=dockPoint()
+ const turn=ease(clamp((1-closed-.48)/.52)),arc=Math.sin(Math.PI*turn)
+ const cx=mix(x,document.documentElement.clientWidth-68*scale-12,turn)
+ const cy=mix(y-53*scale,innerHeight-44*scale-10,turn)-18*arc
+ cap.style.width=44*scale+'px'
+ cap.style.height=136*scale+'px'
+ cap.style.transform=pose
+  ? pose+' translate(-50%,'+(-121*scale)+'px)'
+  : 'translate3d('+cx+'px,'+cy+'px,0) rotate('+90*turn+'deg) translate(-50%,-50%)'
+}
+function closeAndRest(f,heart){
+ if(reduced)return
+ positionCap(clamp((f-.32)/.32))
+ if(!f||draw)return
+ const [x,y]=dockPoint()
+ if(f<.7){
+  const approach=clamp(f/.32)
+  const raised=pen.clientHeight*.51*(1-ease(clamp((f-.49)/.21)))
+  place(travel(heart,[x,y-raised],approach),Math.sin(Math.PI*approach),mix(-27,-33,ease(approach)))
+ }else{
+  const k=clamp((f-.7)/.3)
+  const end=[document.documentElement.clientWidth/2-pen.clientHeight*.475,$('footer').getBoundingClientRect().bottom-50]
+  const pose=place(travel([x,y],end,k),Math.sin(Math.PI*k),-33+90*ease(k))
+  positionCap(1,pose)
+ }
+}
+function parkPen(point,f,angle){
+ const eased=f*f*(3-2*f)
+ const side=[marginX,point[1]+18]
+ place(travel(point,side,f),Math.sin(Math.PI*f),mix(angle,-33,eased))
+}
 function place([x,y],lift=0,angle=0){
  if(reduced)return
- current=[x,y];pen.style.visibility='visible'
- pen.style.transform=`translate3d(${x}px,${y-12*lift}px,0) translate(-50%,-100%) rotate(${33+angle}deg)`
+ pen.style.visibility='visible'
+ const pose='translate3d('+x+'px,'+(y-12*lift)+'px,0) rotate('+(33+angle)+'deg)'
+ pen.style.transform=pose+' translate(-50%,-100%)'
  pen.style.filter=`drop-shadow(${3+5*lift}px ${4+8*lift}px ${2+5*lift}px #20190855)`
+ return pose
 }
 function pathIn(parent,d){
  const path=document.createElementNS('http://www.w3.org/2000/svg','path')
@@ -318,21 +458,11 @@ function headingWriter(el){
 function layout(){
  lines.style.visibility='hidden'
  sizeCanvas();introWrite=writer(hello)
- lines.replaceChildren();excursions=[];pieces=[];lines.style.height='0'
+ lines.replaceChildren();excursions=[];lines.style.height='0'
  lines.style.height=document.body.scrollHeight+'px'
  const t=box(title),left=box($('#about')).x
+ marginX=Math.max(pen.clientWidth/2+4,Math.min(left*.46,t.x*.55))
  rest=[t.x+70*t.w/760,t.y+244*t.h/300]
- function add(fn,weight=1){pieces.push({fn,weight})}
- function path(d,weight=1,el=null){
-  const p=el||pathIn(lines,d),len=p.getTotalLength()
-  p.style.strokeDasharray=len+' '+len
-  add(f=>{
-   p.style.strokeDashoffset=len*(1-f)
-   const q=p.getPointAtLength(len*f)
-   if(!el)return[q.x,q.y]
-   const v=q.matrixTransform(p.getScreenCTM());return[v.x,v.y+scrollY]
-  },weight)
- }
  // Draw one visual row per excursion. Separate SVG subpaths need actual pen lifts.
  function markRow(y){
   const last=excursions.at(-1)
@@ -362,7 +492,7 @@ function layout(){
    s.liftAt=total
    if(prev)total+=Math.min(155,24+Math.hypot(prev[0]-s.start[0],prev[1]-s.start[1])*.42)
    s.begin=total
-   total+=Math.max(30,s.length)
+   total+=s.lengthWeight||Math.max(30,s.length)
    s.end=total
    prev=s.at(1)
   }
@@ -390,7 +520,6 @@ function layout(){
    return tip
   }
  }
- // One continuous centerline, from the signature to the contact flourish.
  const margin=Math.max(12,left*.46),loop=Math.min(32,left-margin-5)
  const [sx,sy]=rest
  let d=`M${sx} ${sy} C${sx-(sx-margin)*.6} ${sy} ${margin} ${sy} ${margin} ${sy+85}`
@@ -403,6 +532,22 @@ function layout(){
   const stop=measure.getTotalLength()
   measure.remove()
   excursions.push({stop,y:y+30,write:headingWriter(h),count:h.querySelectorAll('.letter').length})
+  if(section.id==='library'){
+   const bounds=board.getBoundingClientRect()
+   const rows=new Map()
+   for(const card of all('.note')){
+    const mark=card.querySelector('.checkmark path')
+    const r=mark.getBoundingClientRect()
+    if(r.left<bounds.left||r.right>bounds.right){
+     mark.style.visibility='hidden'
+     continue
+    }
+    const y=r.top+scrollY
+    const key=card.offsetTop
+    if(!rows.has(key))rows.set(key,markRow(y))
+    stroke(rows.get(key),mark)
+   }
+  }
   if(section.id==='process')for(const s of all('.step')){
    const b=box(s.querySelector('strong')),x=b.x+b.w/2,y=b.y+b.h/2
    const row=markRow(y),w=b.w/2+8,h=b.h/2+4
@@ -418,19 +563,22 @@ function layout(){
   }
   // Titles on the same visual row share a trip from the margin.
   // Measure each first letter instead of the card so wrapping is respected.
-  for(const title of section.querySelectorAll('h3')){
+  for(const title of section.querySelectorAll('h3,.row strong')){
    const y=box(title.querySelector('.letter')).y
    let row=excursions.find(item=>item.titles&&Math.abs(item.y-y)<10)
    if(!row){
     row={y,titles:true,strokes:[],count:0}
     excursions.push(row)
    }
+   if(section.id==='proof'){
+    const year=box(title.closest('.row').querySelector('small'))
+    const underline=pathIn(lines,`M${year.x-2} ${year.y+year.h+2} q${year.w*.5} -4 ${year.w+4} -1`)
+    stroke(row,underline)
+    row.strokes[0].lengthWeight=120
+   }
    const write=headingWriter(title)
    const length=title.querySelectorAll('.letter').length*24
    row.strokes.push({title,write,length,at:f=>write(f).point})
-  }
-  if(section.id==='proof')for(const year of all('.row small')){
-   const r=box(year);path(`M${r.x} ${r.y+r.h}q20 -4 45 -2`,.5)
   }
  }
  const m=box($('#mail')),cx=m.x+m.w/2,cy=m.y+m.h/2
@@ -448,7 +596,7 @@ function layout(){
  const max=document.documentElement.scrollHeight-innerHeight
  routeMax=Math.max(1,max-1)
  // Duplicate distance keys hold the ink exactly at each loop during the detour.
- distances=[{y:0,d:0}]
+ distances=[{y:parkSpan,d:0}]
  const reserve=Math.min(185,innerHeight*.24)
  excursions.sort((a,b)=>a.y-b.y)
  for(const row of excursions.filter(h=>h.strokes)){
@@ -483,38 +631,50 @@ function layout(){
   }
   distances.push({y:h.begin,d:h.stop},{y:h.end,d:h.stop})
  }
- distances.push({y:routeMax,d:routeLength})
- let from=0,previous=0
- for(let i=0;i<pieces.length;i++){
-  const p=pieces[i],next=pieces[i+1]
-  if(next&&(next.fn(0)[1]-p.fn(1)[1]<85||p.fn(1)[1]-innerHeight*.44>=max*.94))continue
-  const end=next?Math.max(previous,Math.min(max*.94,p.fn(1)[1]-innerHeight*.44)):max
-  const group=pieces.slice(from,i+1),sum=group.reduce((s,k)=>s+k.weight,0),unit=(end-previous)/sum
-  for(const item of group){item.a=previous;item.b=previous+=item.weight*unit;item.last=null}
-  from=i+1
- }
- // Measuring the end points above also paints them. Reset before the first frame.
- for(const p of pieces){p.point=p.fn(0);p.last=0}
+ distances.push({y:routeMax-parkSpan,d:routeLength})
  for(const h of excursions){h.tip=h.write(0);h.progress=0}
 
  introWrite(done?1:0)
- if(done){letterInk(8000);scrollPaint()}
+ if(done){letterInk(8000);scrollPaint();onScroll()}
 }
 let inkY=0,frameId=0,lastFrame=0
+// Scroll reveals a writing task. Once its row is in view, let the pen
+// finish the entire row and return to the margin even if scrolling stops.
+function writingTarget(y){
+ if(y<=0)return 0
+ if(y>=routeMax-parkSpan)return routeMax
+ const bottom=y+innerHeight
+ let target=Math.max(parkSpan,y)
+ for(const h of excursions){
+  const inset=h.titles?42:h.strokes?36:58
+  if(h.y+inset<=bottom)target=Math.max(target,h.end)
+  else return Math.min(target,h.begin)
+ }
+ return target
+}
 function followScroll(now){
  frameId=0
  const dt=Math.min(40,Math.max(1,now-lastFrame))
  lastFrame=now
- const target=Math.max(0,scrollY)
+ const target=writingTarget(scrollY)
  const gap=target-inkY
  // Follow normal wheel steps gradually, skipping distant offscreen sections on jumps.
  const lag=Math.min(320,innerHeight*.38)
- if(Math.abs(gap)>lag)inkY=target-Math.sign(gap)*lag
+ // Only skip work that has scrolled out of view, not the visible row ahead.
+ const view=Math.max(0,scrollY)
+ if(inkY<view-lag)inkY=Math.min(target,view-lag)
+ if(inkY>target+lag)inkY=target+lag
  const distance=Math.abs(target-inkY)
  const writing=excursions.find(h=>inkY>=h.begin&&inkY<=h.end)
- const speed=writing?(writing.end-writing.begin)/(writing.duration||780+writing.count*24):1.25
- const step=Math.min(distance*(1-Math.exp(-dt/130)),dt*Math.max(speed,distance/650))
- inkY=distance<.15?target:inkY+Math.sign(gap)*step
+ const parking=inkY<parkSpan||inkY>routeMax-parkSpan
+ const flourish=inkY>=excursions.at(-1).end
+ let speed=flourish ? .12 : 1
+ if(writing)speed=(writing.end-writing.begin)/(1.25*(writing.duration||780+writing.count*24))
+ const ending=inkY>=routeMax-parkSpan
+ if(parking||ending)speed=parkSpan/(ending?(gap>0?2700:1200):880)
+ const pace=ending&&gap>0||parking&&distance<=parkSpan?speed:Math.max(speed,distance/760)
+ const step=Math.min(distance,dt*pace,Math.max(dt*.15,distance*(1-Math.exp(-dt/145))))
+ inkY=distance<=step?target:inkY+Math.sign(gap)*step
  scrollPaint()
  if(inkY!==target)frameId=requestAnimationFrame(followScroll)
 }
@@ -533,7 +693,7 @@ function scrollPaint(){
  // The dash and nib share the same arc length, including when rewinding.
  const i=distances.findIndex(k=>k.y>inkY)
  const a=distances[i-1],b=distances[i]
- const distance=reduced||i<1?routeLength:mix(a.d,b.d,(inkY-a.y)/(b.y-a.y))
+ const distance=reduced||i<0?routeLength:i===0?0:mix(a.d,b.d,(inkY-a.y)/(b.y-a.y))
  route.style.strokeDashoffset=routeLength-distance
  const q=route.getPointAtLength(distance)
  let point=[q.x,q.y],lift=0,angle=mix(-38,-27,clamp(distance/180))
@@ -552,11 +712,13 @@ function scrollPaint(){
    point=h.tip.point;lift=h.tip.lift;angle=0
   }
  }
- if(!draw&&!dipping)place([point[0],point[1]-scrollY],lift,angle)
- // Section details reveal independently and never take control of the pen.
- for(const p of pieces){
-  const f=reduced||inkY>=routeMax?1:clamp((inkY-p.a)/Math.max(.001,p.b-p.a))
-  if(p.last!==f){p.fn(f);p.last=f}
+ const finale=reduced?1:clamp((inkY-routeMax+parkSpan)/parkSpan)
+ closeAndRest(finale,[q.x,q.y-scrollY])
+ if(!finale&&!draw){
+  const screen=[point[0],point[1]-scrollY]
+  const parked=clamp(1-Math.min(inkY,routeMax-inkY)/parkSpan)
+  if(parked)parkPen(screen,parked,angle)
+  else place(screen,lift,angle)
  }
 }
 function finish(){
@@ -567,19 +729,28 @@ function travel(a,b,f){
  const k=f*f*(3-2*f)
  return [mix(a[0],b[0],k),mix(a[1],b[1],k)-28*Math.sin(Math.PI*f)]
 }
+const openingDuration=910
+function uncapPen(elapsed,greeting){
+ const rise=ease(clamp((elapsed-240)/570))
+ const departure=clamp((elapsed-openingDuration)/1015)
+ positionCap(1-clamp((elapsed-240)/1030))
+ const [x,y]=dockPoint()
+ place(travel([x,y-rise*pen.clientHeight*.51],greeting,departure),rise*(1-ease(departure)),mix(-33,0,ease(departure)))
+}
 function intro(now){
  if(done)return
  start??=now
- const ms=(now-start)/1.22
- if(ms>=8150||scrollY||reduced)return finish()
+ const elapsed=now-start
+ const ms=(elapsed-openingDuration)/1.45
+ if(ms>=8450||scrollY||reduced)return finish()
  if(ms>=7800){
-  const f=(ms-7800)/350
-  place(rest,0,-38*f)
+  letterInk(8000)
+  parkPen(rest,(ms-7800)/650,0)
   requestAnimationFrame(intro);return
  }
  const t=box(title),map=p=>[t.x+p[0]*t.w/760,t.y+p[1]*t.h/300]
  const a=introWrite(clamp((ms-700)/1100))
- if(ms<700)place(travel([innerWidth+60,0],a,ms/700),1)
+ if(ms<700)uncapPen(elapsed,a)
  else if(ms<1800)place(a,0,4*Math.sin(ms/85))
  else if(ms<2250)place(travel(a,map(strokes[0][0]),(ms-1800)/450),1)
  else{
@@ -591,45 +762,8 @@ function intro(now){
  }
  requestAnimationFrame(intro)
 }
-function applyInk(c){
- ink=c;document.documentElement.style.setProperty('--ink',ink)
- $('#choice').textContent=Object.keys(inks).find(k=>inks[k]===ink)
- all('#colors button').forEach(b=>b.setAttribute('aria-pressed',inks[b.title]===ink))
- if(done)letterInk(8000)
- try{localStorage.setItem('gel',ink)}catch{}
-}
-function menu(open){palette.hidden=!open;bottle.setAttribute('aria-expanded',open)}
-function dip(c){
- menu(false);bottle.focus({preventScroll:true})
- if(reduced)return applyInk(c)
- dipping=true
- const begin=performance.now(),origin=current,r=$('#mouth').getBoundingClientRect(),mouth=[r.x+r.width/2,r.y+r.height/2]
- let changed=false
- function frame(now){
-  const t=(now-begin)/1200
-  if(t>=1){if(!changed)applyInk(c);dipping=false;scrollPaint();return}
-  if(t<.4)place(travel(origin,mouth,t/.4),1)
-  else if(t<.6){
-   place(mouth,1-Math.sin((t-.4)*Math.PI*5))
-   if(t>=.49&&!changed){
-    changed=true;applyInk(c)
-    $('#drop').animate([{opacity:1},{opacity:0}],550)
-    $('#ripple').animate([{opacity:1,rx:'2px'},{opacity:0,rx:'19px'}],450)
-   }
-  }else{if(!changed){applyInk(c);changed=true}place(travel(mouth,origin,(t-.6)/.4),1)}
-  requestAnimationFrame(frame)
- }
- requestAnimationFrame(frame)
-}
-for(const [name,c] of Object.entries(inks)){
- const btn=document.createElement('button');btn.title=name;btn.setAttribute('aria-label',name);btn.style.background=c;btn.onclick=()=>dip(c);$('#colors').append(btn)
-}
-applyInk(ink)
-bottle.onclick=()=>{if(!dipping){finish();menu(palette.hidden)}}
-document.addEventListener('click',e=>{if(!e.target.closest('#station'))menu(false)})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);bottle.focus({preventScroll:true})}})
 hero.onpointerdown=e=>{
- if(e.target.closest('a,button')||e.pointerType==='touch'||e.button||dipping)return
+ if(e.target.closest('a,button')||e.pointerType==='touch'||e.button)return
  finish();hero.setPointerCapture(e.pointerId)
  draw=pathIn($('#scribble'),'M'+e.clientX+' '+(e.clientY+scrollY)+'l.1 0')
  draw.style.cssText='fill:none;stroke:'+ink+';stroke-width:3;stroke-linecap:round;stroke-linejoin:round'
@@ -641,6 +775,13 @@ hero.onpointermove=e=>{
 }
 hero.onlostpointercapture=()=>{draw=null;scrollPaint()}
 $('#clear').onclick=()=>{$('#scribble').replaceChildren();$('#clear').hidden=true}
+
+let swipeTimer
+board.addEventListener('scroll',()=>{
+ clearTimeout(swipeTimer)
+ swipeTimer=setTimeout(()=>{if(done){layout();onScroll()}},100)
+},{passive:true})
+if(!reduced)uncapPen(0,rest)
 Promise.all(['36px Hand','50px Book','italic 50px Book','500 17px Body','700 16px Body'].map(f=>document.fonts.load(f).catch(()=>[]))).then(()=>document.fonts.ready).then(()=>{
  layout();scrollPaint()
  all('.fade').forEach((el,i)=>el.style.transitionDelay=(reduced?0:i*.11)+'s')
