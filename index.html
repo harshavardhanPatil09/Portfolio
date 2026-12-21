@@ -123,7 +123,7 @@ footer{gap:16px}
 img.preview{display:block;width:100%;object-fit:cover}
 .cert-name{font:29px/1.1 Hand;color:var(--ink);padding-right:32px;margin-top:7px}
 #detail .cert-name,#detail .issuer,#detail .issued{display:block;margin-bottom:8px}
-.issuer{font:700 12px Body;letter-spacing:.1em;text-transform:uppercase}
+.note .issuer{margin-top:auto;padding-right:34px}.issuer{font:700 12px Body;letter-spacing:.1em;text-transform:uppercase}
 .issued{font:500 14px Body;color:var(--mute)}
 .checkmark{position:absolute;right:12px;bottom:18px;width:34px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round}
 .verified{position:absolute;width:43px;right:12px;top:15px}
@@ -144,6 +144,21 @@ img.preview{display:block;width:100%;object-fit:cover}
  #detail{grid-template-columns:1fr;gap:10px}#viewer{padding:42px 18px 16px}
  #detail img{max-height:40dvh}
 }
+
+#board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:12px;gap:24px;padding:26px 12px;scrollbar-color:var(--ink) transparent;scrollbar-width:thin}
+.note{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;min-width:0}
+.note .word{white-space:nowrap}
+.note .cert-name{font-size:clamp(23px,2.2vw,29px);padding-right:0}
+.checkmark path{visibility:hidden}
+.board-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:15px}
+.board-controls[hidden]{display:none}
+.board-controls button{font:26px Hand;color:var(--ink);padding:4px 12px}
+.board-controls button:disabled{opacity:.3;cursor:default}
+@media(max-width:1000px){.note{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:720px){.note{flex-basis:92%}.note .cert-name{font-size:25px}}
+#pin{position:sticky;top:var(--pin-top,90px)}
+#board{scroll-snap-type:none;overflow-x:hidden}
+@media(prefers-reduced-motion:reduce){#board{overflow-x:auto}}
 </style>
 <header class="fade"><a href="#hero" class="brand">Harshavardhan<b>.</b></a>
 <nav><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#proof">Achievements</a><a href="#contact">Contact</a></nav>
@@ -168,14 +183,14 @@ img.preview{display:block;width:100%;object-fit:cover}
 <radialGradient id="wax"><stop stop-color="#bd3023"/><stop offset=".74" stop-color="#87160e"/><stop offset=".82" stop-color="#e85442"/><stop offset=".9" stop-color="#b21c13"/><stop offset="1" stop-color="#670905"/></radialGradient>
 <path fill="url(#wax)" d="M50 1Q77 1 83 15T98 42Q102 61 89 76T61 96Q35 102 21 90T3 62Q-3 39 11 27T25 9Q30 3 50 1"/>
 <text x="50" y="62" text-anchor="middle" fill="#7e1009" stroke="#ea5b4b" stroke-width=".6" style="font:italic 40px Book">HP</text></svg>
-<div class="row"><small>2026</small><strong>Registered design patent</strong><p>Co-inventor of the Hybrid Non-Intrusive Load Monitoring System. Indian design no. 520474-001.</p></div>
+<div class="row"><small>2026</small><strong>Registered design patent</strong><p>Co-inventor of the Hybrid Non-Intrusive Load Monitoring System. Registered with the Indian Patent Office.</p></div>
 <div class="row"><small>2026</small><strong>AICTE AI-ML internship</strong><p>Completed a ten-week virtual internship with AICTE and EduSkills.</p></div>
-<div class="row"><small>2024</small><strong>TechFiesta finalist</strong><p>Reached the finals of PICT's international hackathon with Rootoria, a farm-to-table supply chain idea that cuts out middlemen, so farmers earn fair prices and customers get fresher produce.</p></div>
-<a class="trail-link" href="#library">see all certificates ↓</a></section>
+<div class="row"><small>2025</small><strong>TechFiesta finalist</strong><p>Reached the finals of PICT's international hackathon with Rootoria, a farm-to-table supply chain idea that cuts out middlemen, so farmers earn fair prices and customers get fresher produce.</p></div>
+</section>
 <section id="library"><h2>the paper trail</h2>
-<div id="filters" role="group" aria-label="Filter certificates"></div>
-<div id="board"></div><p id="empty" role="status" hidden>No course certificates added yet.</p>
-<button id="more" hidden aria-controls="board">show all</button>
+<div id="track"><div id="pin"><div id="filters" role="group" aria-label="Filter certificates"></div>
+<div id="board" role="region" aria-label="Certificates"></div><div class="board-controls"><button id="backCard" aria-label="Previous cards">←</button><span id="range" aria-live="polite"></span><button id="forwardCard" aria-label="Next cards">→</button></div><p id="empty" role="status" hidden>No certificates in this category.</p>
+<button id="more" hidden aria-controls="board">show all</button></div></div>
 </section>
 <dialog id="viewer" aria-labelledby="cert-title">
 <button id="dismiss" aria-label="Close certificate" autofocus>×</button>
@@ -291,25 +306,24 @@ const split=el=>{
 
 const ribbon='M21 32L12 56L24 51L30 60L35 39L45 58L48 48L59 51L45 29 M52 22A19 19 0 1 1 14 22A19 19 0 1 1 52 22 M33 11L36 18L44 19L38 25L40 33L33 29L26 33L28 25L22 19L30 18Z'
 $('#library h2').insertAdjacentHTML('beforeend',' <svg aria-hidden="true" viewBox="0 0 66 65" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linejoin="round"><path d="'+ribbon+'"/></svg>')
-const categories=['all','patent & research','internships','hackathons','courses']
-const symbols=[ribbon,'M32 44C32 32 14 30 16 16Q20 -2 36 4Q61 12 43 32L39 44H25L22 34 M26 51H39M29 57H36 M32 41V21L25 15M32 21L40 15','M6 20H58V53H6Z M23 20V11H41V20 M6 30Q32 44 58 30 M28 34H36V41H28Z','M22 15L5 32L22 47M43 15L60 32L43 47M38 7L26 56','M32 18Q20 8 4 12V49Q20 45 32 54Q44 45 60 49V12Q44 8 32 18V54']
-const washes=['#ede8de','#eee3c9','#dfe7ee','#f1ded5','#dfe9dc']
-// Design previews only. Use redacted 4:3 thumbnails and public-safe full scans.
-// Replace samples with {title,issuer,date,sortDate,category,takeaway,thumb,image,alt,verify,verified}.
-const certificates=[1,2,3,4,4,2,3,4].map((category,i)=>({
- category,title:['','Research','Internship','Hackathon','Course'][category]+' certificate',
- issuer:'Issuer pending',date:'Date pending',sortDate:'',sample:true,
- takeaway:'This is a design preview. A short note about the work will appear here.'
-}))
+const categories=['all','patent & research','courses','hackathons']
+const certificates=[
+ {id:'adobe',category:3,title:'Adobe University Hackathon',issuer:'Adobe',date:'9 August 2026',sortDate:'2026-08-09',takeaway:'Certificate of participation in the Adobe University Hackathon.'},
+ {id:'codes',category:3,title:'Game of Codes – Season 2',issuer:'PES Modern College of Engineering, Pune',date:'Date not listed',sortDate:'',takeaway:'Certificate of participation in the second season of Game of Codes.'},
+ {id:'fiesta',category:3,title:'TechFiesta Grand Finale',issuer:'PICT',date:'8–9 February 2025',sortDate:'2025-02-09',takeaway:'Our team, Rootoria, qualified through the online rounds and participated in the Grand Finale of PICT’s international hackathon.'},
+
+ {id:'design',category:1,title:'Certificate of Registration of Design',issuer:'The Patent Office, Government of India',date:'6 October 2026',sortDate:'2026-10-06',takeaway:'I co-designed the Hybrid Non-Intrusive Load Monitoring System, a registered design for monitoring electrical loads.'},
+ {id:'ibm',category:2,title:'Getting Started with Artificial Intelligence',issuer:'IBM SkillsBuild',date:'29 July 2026',sortDate:'2026-07-29',takeaway:'I completed IBM’s introductory credential in artificial intelligence.',verify:'https://www.credly.com/badges/24bc7735-bcb5-4abb-9342-b0b2da59ec6b'},
+ {id:'genai',category:2,title:'Generative AI Foundations',issuer:'upGrad in collaboration with Microsoft',date:'21 August 2025',sortDate:'2025-08-21',takeaway:'I studied prompt engineering and how to use generative AI for analysis, presentations and automation.'}
+]
 const board=$('#board'),viewer=$('#viewer'),more=$('#more')
 let category=0,expanded=false,filtered=[],selected=0
 function preview(item,large=false){
- const src=large?item.image:item.thumb
- if(src)return '<img class="'+(large?'':'preview')+'" src="'+src+'" alt="'+item.alt+'" loading="lazy">'
- return '<span class="preview" style="--wash:'+washes[item.category]+'"><svg aria-hidden="true" viewBox="0 0 66 65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+symbols[item.category]+'"/></svg>Sample preview</span>'
+ const src='assets/certificates/'+item.id+(large?'':'-thumb')+'.webp'
+ return '<img class="'+(large?'':'preview')+'" src="'+src+'" alt="'+item.title+' awarded to Harshavardhan Patil by '+item.issuer+'" loading="lazy">'
 }
 function metadata(item,large=false){
- return '<span class="cert-name" '+(large?'id="cert-title"':'')+'>'+item.title+'</span><span class="issuer">'+item.issuer+'</span><span class="issued">'+item.date+'</span>'
+ return '<span class="cert-name" '+(large?'id="cert-title"':'')+'>'+item.title+'</span><span class="issuer">'+(item.category===3?'Participation · ':'')+item.issuer+'</span><span class="issued">'+item.date+'</span>'
 }
 function showCertificate(i){
  selected=(i+filtered.length)%filtered.length
@@ -336,15 +350,17 @@ function renderBoard(refresh=true){
   card.className='note'
   card.style.setProperty('--angle',[-1.5,1.2,-.7,1.7,-1.1,.8][i%6]+'deg')
   card.innerHTML=preview(item)+metadata(item)+'<svg class="checkmark" aria-hidden="true" viewBox="0 0 40 36"><path d="M3 19Q10 21 13 31Q24 9 37 3"/></svg>'
-  if(item.verified&&item.verify&&!item.sample)card.insertAdjacentHTML('beforeend','<svg class="verified" aria-label="Verified" viewBox="0 0 100 100"><use href="#seal"/></svg>')
+  if(item.verified&&item.verify)card.insertAdjacentHTML('beforeend','<svg class="verified" aria-label="Verified" viewBox="0 0 100 100"><use href="#seal"/></svg>')
   card.onclick=()=>showCertificate(i)
   board.append(card)
+  split(card.querySelector(".cert-name"))
  })
  more.hidden=filtered.length<=6
  more.textContent=expanded?'show fewer':'show all ('+filtered.length+')'
  more.setAttribute('aria-expanded',expanded)
  $('#empty').hidden=!!filtered.length
- if(refresh){layout();onScroll()}
+ updateControls()
+ if(refresh)refreshCards()
 }
 categories.forEach((name,i)=>{
  const b=document.createElement('button')
@@ -455,7 +471,16 @@ function headingWriter(el){
   return tip
  }
 }
+const track=$('#track'),pin=$('#pin')
+let run=null
 function layout(){
+ const previousLeft=board.scrollLeft
+ pin.style.position='static'
+ board.scrollLeft=0
+ const pinTop=Math.max(10,Math.min(110,innerHeight-pin.offsetHeight-10))
+ const span=reduced?1:filtered.length*285
+ track.style.height=pin.offsetHeight+span+'px'
+ track.style.setProperty('--pin-top',pinTop+'px')
  lines.style.visibility='hidden'
  sizeCanvas();introWrite=writer(hello)
  lines.replaceChildren();excursions=[];lines.style.height='0'
@@ -496,7 +521,7 @@ function layout(){
    s.end=total
    prev=s.at(1)
   }
-  row.duration=520+total*1.55
+  row.total=total;row.duration=520+total*1.55
   row.write=progress=>{
    const cursor=total*progress
    let tip
@@ -533,20 +558,21 @@ function layout(){
   measure.remove()
   excursions.push({stop,y:y+30,write:headingWriter(h),count:h.querySelectorAll('.letter').length})
   if(section.id==='library'){
-   const bounds=board.getBoundingClientRect()
-   const rows=new Map()
+   const base=box(board).y,begin=box(track).y-pinTop
+   run={boardRun:true,y:base+board.clientHeight*.74,base,begin,end:begin+span,count:0,strokes:[],offsets:[]}
    for(const card of all('.note')){
-    const mark=card.querySelector('.checkmark path')
-    const r=mark.getBoundingClientRect()
-    if(r.left<bounds.left||r.right>bounds.right){
-     mark.style.visibility='hidden'
-     continue
-    }
-    const y=r.top+scrollY
-    const key=card.offsetTop
-    if(!rows.has(key))rows.set(key,markRow(y))
-    stroke(rows.get(key),mark)
+    const title=card.querySelector('.cert-name')
+    const write=headingWriter(title)
+    const length=title.querySelectorAll('.letter').length*20
+    run.strokes.push({title,write,length,at:f=>write(f).point})
+    stroke(run,card.querySelector('.checkmark path'))
+    run.strokes.at(-1).lengthWeight=150
+    const x=card.getBoundingClientRect().left+card.offsetWidth/2-board.getBoundingClientRect().left-board.clientWidth/2
+    run.offsets.push(Math.min(board.scrollWidth-board.clientWidth,Math.max(0,x)))
    }
+   excursions.push(run)
+   pin.style.position=''
+   if(reduced)board.scrollLeft=previousLeft
   }
   if(section.id==='process')for(const s of all('.step')){
    const b=box(s.querySelector('strong')),x=b.x+b.w/2,y=b.y+b.h/2
@@ -612,6 +638,7 @@ function layout(){
  // Keep stacked steps in view by sharing the available scroll space locally.
  const centers=excursions.map(h=>h.y-innerHeight*.51)
  for(const [i,h] of excursions.entries()){
+  if(h.boardRun)continue
   const span=h.titles?Math.min(innerHeight*.29,100+h.strokes.length*27):
    h.strokes?Math.min(innerHeight*.33,100+h.strokes.length*7):Math.min(innerHeight*.32,140+h.count*4)
   const center=centers[i]
@@ -624,12 +651,24 @@ function layout(){
  // Keep the first excursion below the hero even on very tall displays.
  const offset=Math.max(0,100-excursions[0].begin)
  for(const h of excursions){
-  if(offset){
+  if(offset&&!h.boardRun){
    const scale=(routeMax-reserve-100)/(routeMax-reserve-100+offset)
    h.begin=100+(h.begin+offset-100)*scale
    h.end=100+(h.end+offset-100)*scale
   }
-  distances.push({y:h.begin,d:h.stop},{y:h.end,d:h.stop})
+  let endStop=h.stop
+  if(h.boardRun){
+   h.begin=Math.max(h.begin,distances.at(-1).y+10)
+   h.end=Math.max(h.end,h.begin+1)
+   let lo=h.stop,hi=routeLength
+   for(let k=0;k<22;k++){
+    const mid=(lo+hi)/2
+    if(route.getPointAtLength(mid).y<h.y+h.end-h.begin)lo=mid
+    else hi=mid
+   }
+   endStop=hi
+  }
+  distances.push({y:h.begin,d:h.stop},{y:h.end,d:endStop})
  }
  distances.push({y:routeMax-parkSpan,d:routeLength})
  for(const h of excursions){h.tip=h.write(0);h.progress=0}
@@ -640,12 +679,23 @@ function layout(){
 let inkY=0,frameId=0,lastFrame=0
 // Scroll reveals a writing task. Once its row is in view, let the pen
 // finish the entire row and return to the margin even if scrolling stops.
+function cardFinish(mark){
+ return run.begin+(run.end-run.begin)*(.055+.87*mark.end/run.total)
+}
 function writingTarget(y){
  if(y<=0)return 0
  if(y>=routeMax-parkSpan)return routeMax
  const bottom=y+innerHeight
  let target=Math.max(parkSpan,y)
  for(const h of excursions){
+  if(h.boardRun){
+   if(y<h.begin)return Math.min(target,h.begin)
+   if(y<h.end){
+    const stop=h.strokes.find((s,i)=>i%2===1&&cardFinish(s)>=y)
+    return stop&&stop!==h.strokes.at(-1)?cardFinish(stop):h.end
+   }
+   continue
+  }
   const inset=h.titles?42:h.strokes?36:58
   if(h.y+inset<=bottom)target=Math.max(target,h.end)
   else return Math.min(target,h.begin)
@@ -662,8 +712,9 @@ function followScroll(now){
  const lag=Math.min(320,innerHeight*.38)
  // Only skip work that has scrolled out of view, not the visible row ahead.
  const view=Math.max(0,scrollY)
- if(inkY<view-lag)inkY=Math.min(target,view-lag)
- if(inkY>target+lag)inkY=target+lag
+ const inBoard=view>=run.begin&&view<=run.end
+ if(inkY<view-lag)inkY=Math.min(target,inBoard?Math.max(inkY,run.begin):view-lag)
+ if(inkY>target+lag)inkY=inBoard?Math.min(inkY,run.end):target+lag
  const distance=Math.abs(target-inkY)
  const writing=excursions.find(h=>inkY>=h.begin&&inkY<=h.end)
  const parking=inkY<parkSpan||inkY>routeMax-parkSpan
@@ -672,7 +723,8 @@ function followScroll(now){
  if(writing)speed=(writing.end-writing.begin)/(1.25*(writing.duration||780+writing.count*24))
  const ending=inkY>=routeMax-parkSpan
  if(parking||ending)speed=parkSpan/(ending?(gap>0?2700:1200):880)
- const pace=ending&&gap>0||parking&&distance<=parkSpan?speed:Math.max(speed,distance/760)
+ const pace=inBoard&&writing===run?Math.min(1.15,Math.max(speed,distance/1150)):
+  ending&&gap>0||parking&&distance<=parkSpan?speed:Math.max(speed,distance/760)
  const step=Math.min(distance,dt*pace,Math.max(dt*.15,distance*(1-Math.exp(-dt/145))))
  inkY=distance<=step?target:inkY+Math.sign(gap)*step
  scrollPaint()
@@ -699,17 +751,30 @@ function scrollPaint(){
  let point=[q.x,q.y],lift=0,angle=mix(-38,-27,clamp(distance/180))
  for(const h of excursions){
   const f=reduced?1:clamp((inkY-h.begin)/(h.end-h.begin))
-  const enter=h.strokes ? .10 : .15,leave=h.strokes ? .82 : .75
+  const enter=h.boardRun ? .055:h.strokes ? .10 : .15,leave=h.boardRun ? .925:h.strokes ? .82 : .75
   const progress=clamp((f-enter)/(leave-enter))
   if(h.progress!==progress){h.tip=h.write(progress);h.progress=progress}
+  let tip=h.tip
+  if(h.boardRun&&!reduced){
+   const cursor=progress*h.total
+   let x=0
+   for(let k=1;k<h.offsets.length;k++){
+    const next=h.strokes[2*k]
+    const phase=clamp((cursor-next.liftAt)/(next.begin-next.liftAt))
+    x=mix(x,h.offsets[k],ease(phase))
+    if(phase<1)break
+   }
+   board.scrollLeft=x
+   tip={point:[tip.point[0]-board.scrollLeft,tip.point[1]+box(board).y-h.base],lift:tip.lift}
+  }
   if(f<=0||f>=1)continue
   if(f<enter||f>leave){
    const t=f<enter?f/enter:(1-f)/(1-leave)
-   point=travel(point,h.tip.point,t)
+   point=travel(point,tip.point,t)
    lift=Math.sin(Math.PI*t)
    angle=mix(angle,0,t*t*(3-2*t))
   }else{
-   point=h.tip.point;lift=h.tip.lift;angle=0
+   point=tip.point;lift=tip.lift;angle=0
   }
  }
  const finale=reduced?1:clamp((inkY-routeMax+parkSpan)/parkSpan)
@@ -776,10 +841,40 @@ hero.onpointermove=e=>{
 hero.onlostpointercapture=()=>{draw=null;scrollPaint()}
 $('#clear').onclick=()=>{$('#scribble').replaceChildren();$('#clear').hidden=true}
 
-let swipeTimer
-board.addEventListener('scroll',()=>{
- clearTimeout(swipeTimer)
- swipeTimer=setTimeout(()=>{if(done){layout();onScroll()}},100)
+function visibleCards(){
+ const r=board.getBoundingClientRect()
+ return all('.note').filter(c=>{const b=c.getBoundingClientRect();return b.left+b.width*.5>=r.left&&b.right-b.width*.5<=r.right})
+}
+function updateControls(){
+ const cards=all('.note'),visible=visibleCards()
+ $('#range').textContent=(cards.indexOf(visible[0])+1)+'–'+(cards.indexOf(visible.at(-1))+1)+' of '+cards.length
+ $('#backCard').disabled=board.scrollLeft<2
+ $('#forwardCard').disabled=board.scrollLeft+board.clientWidth>=board.scrollWidth-2
+ $('.board-controls').hidden=board.scrollWidth<=board.clientWidth+1
+}
+function refreshCards(){
+ const pinned=run&&scrollY>=run.begin&&scrollY<=run.end
+ layout()
+ if(pinned&&!reduced){inkY=run.begin;scrollTo(0,Math.ceil(run.begin)+1)}
+ onScroll()
+}
+function moveCards(direction){
+ if(!run)return
+ const stride=board.querySelector('.note').offsetWidth+24
+ if(reduced){board.scrollBy({left:direction*stride});return}
+ const desired=Math.max(0,Math.min(board.scrollWidth-board.clientWidth,board.scrollLeft+direction*stride))
+ const index=run.offsets.findIndex(x=>x>=desired-2)
+ const mark=run.strokes[Math.max(0,index)*2+1]
+ scrollTo({top:Math.ceil(cardFinish(mark)-5),behavior:'smooth'})
+}
+$('#backCard').onclick=()=>moveCards(-1)
+$('#forwardCard').onclick=()=>moveCards(1)
+board.addEventListener('scroll',updateControls,{passive:true})
+let touchX=0
+board.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true})
+board.addEventListener('touchend',e=>{
+ const dx=touchX-e.changedTouches[0].clientX
+ if(!reduced&&Math.abs(dx)>45)moveCards(Math.sign(dx))
 },{passive:true})
 if(!reduced)uncapPen(0,rest)
 Promise.all(['36px Hand','50px Book','italic 50px Book','500 17px Body','700 16px Body'].map(f=>document.fonts.load(f).catch(()=>[]))).then(()=>document.fonts.ready).then(()=>{
@@ -788,6 +883,6 @@ Promise.all(['36px Hand','50px Book','italic 50px Book','500 17px Body','700 16p
  requestAnimationFrame(intro)
  addEventListener('scroll',onScroll,{passive:true})
  if(scrollY>0)onScroll()
- addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(layout,100)})
+ addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{layout();updateControls()},100)})
 })
 </script></html>
