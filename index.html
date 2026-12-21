@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
+try{document.documentElement.classList.toggle('dark',localStorage.getItem('portfolio-theme')==='dark')}catch{}
 if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
  history.scrollRestoration='manual'
  if(location.hash)history.replaceState(history.state,'',location.href.split('#')[0])
@@ -19,15 +20,15 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
 @font-face{font-family:Body;src:url(assets/500.woff2);font-weight:500}
 @font-face{font-family:Body;src:url(assets/700.woff2);font-weight:700}
 *{box-sizing:border-box}
-:root{--paper:#f6f2e9;--ink:#1836a3;--black:#16161a;--mute:#6c675d}
-body{margin:0;background:radial-gradient(circle,#d8d0bf 1px,transparent 1.2px) center top/26px 26px,var(--paper);color:var(--black);font:500 17px/1.55 Body,Arial,sans-serif}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.19;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}
+:root{--paper:#f6e8cf;--ink:#1836a3;--black:#16161a;--mute:#6c675d}
+body{margin:0;background:var(--paper);color:var(--black);font:500 17px/1.55 Body,Arial,sans-serif}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;mix-blend-mode:multiply;opacity:0.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.18 .47' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h320v320H0z'/%3E%3C/svg%3E")}
 button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer}
 button{border:none;background:none;padding:0}
 a:hover,button:hover{color:var(--ink)}
 header,nav,.buttons,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:25px}
 header{position:fixed;inset:0 0 auto;padding:20px 6vw;z-index:8;font-size:15px;font-weight:700}
-.scrolled{background:#f6f2e9e6;backdrop-filter:blur(9px)}
+.scrolled{background:#f6e8cfe6;backdrop-filter:blur(9px)}
 .brand{font:italic 31px Book;letter-spacing:-1px}
 .brand b{color:var(--ink)}
 nav a{position:relative}
@@ -36,7 +37,9 @@ nav a:hover:after{transform:scaleX(1) rotate(-2deg)}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:16px;padding:12px 23px;border-radius:40px;border:1.5px solid var(--black);font:700 16px Body;transition:.2s}
 .solid,.pill:hover{background:var(--black);color:white}
 .solid:hover{background:var(--ink);border-color:var(--ink)}
-html{scrollbar-gutter:stable}
+html,#board{scrollbar-width:none}
+html::-webkit-scrollbar,#board::-webkit-scrollbar{display:none}
+#page-progress{position:fixed;inset:0 0 auto;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);pointer-events:none;z-index:12}
 #hero{position:relative;overflow:hidden;grid-template-columns:100%;min-height:100svh;display:grid;justify-items:center;align-content:center;text-align:center;padding:94px 0 110px;user-select:none}
 #hello,.hand,h2,h3,.hint,small{font:normal 36px/1.05 Hand,cursive;color:var(--ink)}
 #hello{transform:rotate(-3deg);margin-bottom:-.6em}
@@ -70,7 +73,12 @@ article:hover .art svg{transform:rotate(-4deg) scale(1.08)}
 article p{margin:12px 0 18px}
 .stack{margin-top:auto;padding:12px 0;border-top:1px solid #ded7c9;color:#575248;font-size:15px;font-weight:700}
 article h3{font-size:clamp(27px,3.45vw,36px)}
-article a,footer a{font-weight:700;font-size:15px;border-bottom:1px solid}
+article a{font-weight:700;font-size:15px;border-bottom:1px solid}
+footer a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:color .2s,background .2s}
+footer a:hover,footer a:focus-visible{color:var(--ink);background:#183ea610}
+footer a:focus-visible{outline:2px solid currentColor}
+footer svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer .social{fill:currentColor;stroke:none}
 article a{margin-right:18px}
 .tick{position:absolute;right:16px;top:12px;width:36px;height:36px}
 .row{justify-content:start;padding:24px 0;border-top:1px solid #ada697}
@@ -105,16 +113,13 @@ h2{font-size:42px;margin-bottom:32px}
 #steps{gap:20px}.step svg{margin-left:15px;width:40px}.step strong{font-size:40px}
 article{padding:17px}h3{font-size:30px}
 #mail{font-size:16px}
-footer{gap:16px}
+footer{gap:clamp(2px,calc(20vw - 55px),16px)}
 }
 @media(max-width:850px){.hint{left:4%;max-width:calc(96% - 132px)}}
 @media(max-width:720px){.hint{max-width:calc(96% - 104px);bottom:18px}}
 @media(prefers-reduced-motion:reduce){#penCap{display:none}*{transition:none!important}}
 .trail-link{display:inline-block;margin-top:20px;font:26px Hand;color:var(--ink)}
 #library h2 svg{width:.84em;vertical-align:middle}
-#filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
-#filters button,#more{border:1.5px solid var(--ink);border-radius:45% 52% 48% 41% / 55% 47% 52% 46%;font:22px Hand;color:var(--ink);padding:5px 18px}
-#filters [aria-pressed=true],#filters button:hover,#more:hover{background:var(--ink);color:var(--paper)}
 #board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 26px;padding:20px 8px}
 .note{background:#fffcf6;box-shadow:1px 4px 9px #47361220,0 1px 1px #47361230;padding:14px;text-align:left;position:relative;transform:rotate(var(--angle));display:flex;flex-direction:column;align-items:stretch;gap:7px}
 .note:before{content:"";position:absolute;top:-12px;left:34%;width:32%;height:27px;background:repeating-linear-gradient(45deg,#c7b58355 0 2px,transparent 2px 5px),#eee0b9bb;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,97% 30%,100% 55%,97% 78%,100% 100%,0 100%,3% 65%,0 44%,3% 20%)}
@@ -126,8 +131,7 @@ img.preview{display:block;width:100%;object-fit:cover}
 .note .issuer{margin-top:auto;padding-right:34px}.issuer{font:700 12px Body;letter-spacing:.1em;text-transform:uppercase}
 .issued{font:500 14px Body;color:var(--mute)}
 .checkmark{position:absolute;right:12px;bottom:18px;width:34px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round}
-.verified{position:absolute;width:43px;right:12px;top:15px}
-#more{margin:20px auto}#more:not([hidden]){display:block}
+.verified{position:absolute;width:43px;right:12px;top:15px}
 #viewer{width:min(94vw,1050px);max-height:92dvh;border:0;background:var(--paper);color:var(--black);padding:48px 28px 24px;box-shadow:0 20px 70px #201e1960}
 #viewer::backdrop{background:#231f19a8}
 #detail{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:28px}
@@ -139,30 +143,50 @@ img.preview{display:block;width:100%;object-fit:cover}
 @media(max-width:1000px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){
  #board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:10px;gap:20px;padding:24px 10px}
- .note{flex:0 0 89%;scroll-snap-align:start}
- #filters{gap:8px}#filters button{font-size:19px;padding:5px 12px}
+ .note{flex:0 0 89%;scroll-snap-align:start}
  #detail{grid-template-columns:1fr;gap:10px}#viewer{padding:42px 18px 16px}
  #detail img{max-height:40dvh}
 }
 
-#board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:12px;gap:24px;padding:26px 12px;scrollbar-color:var(--ink) transparent;scrollbar-width:thin}
+#board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:12px;gap:24px;padding:26px 12px;scrollbar-width:none}
 .note{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;min-width:0}
 .note .word{white-space:nowrap}
 .note .cert-name{font-size:clamp(23px,2.2vw,29px);padding-right:0}
 .checkmark path{visibility:hidden}
-.board-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:15px}
-.board-controls[hidden]{display:none}
-.board-controls button{font:26px Hand;color:var(--ink);padding:4px 12px}
-.board-controls button:disabled{opacity:.3;cursor:default}
+.folder-link{display:flex;gap:10px;width:fit-content;max-width:100%;margin:8px auto 0;text-align:center}
+.folder-link svg{width:20px;flex:none}
+.folder-link:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media(max-width:1000px){.note{flex-basis:calc((100% - 24px)/2)}}
 @media(max-width:720px){.note{flex-basis:92%}.note .cert-name{font-size:25px}}
 #pin{position:sticky;top:var(--pin-top,90px)}
 #board{scroll-snap-type:none;overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){#board{overflow-x:auto}}
+:root.dark{--paper:#191b21;--ink:#8cb4ff;--black:#eae6dc;--mute:#bbbbbf;color-scheme:dark}
+.dark body:after{mix-blend-mode:screen;opacity:.092}
+.dark .scrolled{background:#191b21eb}
+.dark .solid,.dark .pill:hover{color:var(--paper)}
+.dark article,.dark .note{background:#242730;border-color:#484c56;box-shadow:2px 5px 12px #0003}
+.dark .art{background:repeating-linear-gradient(transparent 0 25px,#8cb4ff20 25px 26px)}
+.dark .stack{color:#c6ccda}
+.dark .stack,.dark .row,.dark footer,.dark #skills span{border-color:#565965}
+.dark footer a:hover,.dark footer a:focus-visible{background:#8cb4ff18}
+.dark .preview:not(img){background:#303644}
+.actions{display:flex;align-items:center;gap:14px}
+#theme{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);border-radius:50%}
+#theme:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#theme:focus-visible{outline:2px solid currentColor}
+#theme svg{width:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-10deg)}
+.dark .sun,html:not(.dark) .moon{display:none}
+@media(max-width:1100px){header{gap:6px}nav{gap:14px}.actions{gap:4px}}
+@media(max-width:380px){header .brand{font-size:22px}header .pill{padding:10px;font-size:13px}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 </style>
+<div id="page-progress" aria-hidden="true"></div>
 <header class="fade"><a href="#hero" class="brand">Harshavardhan<b>.</b></a>
 <nav><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#proof">Achievements</a><a href="#contact">Contact</a></nav>
-<a class="pill solid" href="#contact">Let's talk ↗</a></header>
+<div class="actions"><button id="theme" aria-label="Dark mode" aria-pressed="false">
+<svg viewBox="0 0 28 28" aria-hidden="true"><path class="sun" d="M14 7.8C22 7 23 20 14 20.4S5 8.5 14 7.8ZM14 1v3M23 5l-2 2m3 7h3m-6 7 2 2m-9 1v3M7 21l-2 2m-1-9H1m6-7L5 5"/><path class="moon" d="M19 3C4 1 0 22 15 25q7 1 11-6C15 23 9 9 19 3Z"/></svg>
+</button><a class="pill solid" href="#contact">Let's talk ↗</a></div></header>
 <main>
 <section id="hero">
 <div id="hello">hi, i'm harshavardhan</div>
@@ -188,9 +212,12 @@ img.preview{display:block;width:100%;object-fit:cover}
 <div class="row"><small>2025</small><strong>TechFiesta finalist</strong><p>Reached the finals of PICT's international hackathon with Rootoria, a farm-to-table supply chain idea that cuts out middlemen, so farmers earn fair prices and customers get fresher produce.</p></div>
 </section>
 <section id="library"><h2>the paper trail</h2>
-<div id="track"><div id="pin"><div id="filters" role="group" aria-label="Filter certificates"></div>
-<div id="board" role="region" aria-label="Certificates"></div><div class="board-controls"><button id="backCard" aria-label="Previous cards">←</button><span id="range" aria-live="polite"></span><button id="forwardCard" aria-label="Next cards">→</button></div><p id="empty" role="status" hidden>No certificates in this category.</p>
-<button id="more" hidden aria-controls="board">show all</button></div></div>
+<div id="track"><div id="pin">
+<div id="board" role="region" aria-label="Certificates"></div>
+<a class="pill solid folder-link" href="https://drive.google.com/drive/folders/1L6rjRVGLCEFhn6BlB_VTS-u6s-rdjwOr?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Open the certificate folder in Google Drive">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V5Q2 3 4 3H9L12 6H20Q22 6 22 8V19Q22 21 20 21H4Q2 21 2 19ZM2 10H22"/></svg>
+View all certificates <span aria-hidden="true">&#8599;</span></a>
+</div></div>
 </section>
 <dialog id="viewer" aria-labelledby="cert-title">
 <button id="dismiss" aria-label="Close certificate" autofocus>×</button>
@@ -200,7 +227,23 @@ img.preview{display:block;width:100%;object-fit:cover}
 <section id="contact"><h2>let's build something.</h2><a class="pill solid" id="mail" href="mailto:Patilharshavardhan554@gmail.com">Get in touch ↗</a>
 </section>
 </main>
-<footer><a href="mailto:Patilharshavardhan554@gmail.com">Email</a><a href="https://github.com/harshavardhanPatil09">GitHub ↗</a><a href="https://www.linkedin.com/in/harshavardhan-patil-868a8a339/">LinkedIn ↗</a><a href="Harshavardhan-Patil.pdf" download>Download résumé ↓</a><a href="#hero">Back to top ↑</a></footer>
+<footer>
+ <a href="mailto:Patilharshavardhan554@gmail.com" aria-label="Email" title="Email">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+ </a>
+ <a href="https://github.com/harshavardhanPatil09" aria-label="GitHub" title="GitHub">
+  <svg class="social" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.56v-2.2c-3.3.72-4-1.4-4-1.4-.53-1.36-1.3-1.72-1.3-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.44.98.1-.76.41-1.28.75-1.57-2.62-.3-5.37-1.31-5.37-5.84 0-1.29.46-2.34 1.21-3.17-.12-.3-.52-1.5.12-3.13 0 0 .99-.32 3.24 1.2a11 11 0 0 1 5.9 0c2.25-1.52 3.24-1.2 3.24-1.2.64 1.63.24 2.83.12 3.13.75.83 1.21 1.88 1.21 3.17 0 4.54-2.76 5.54-5.39 5.83.43.37.8 1.08.8 2.18v3.25c0 .31.22.67.82.56A11.7 11.7 0 0 0 12 .6Z"/></svg>
+ </a>
+ <a href="https://www.linkedin.com/in/harshavardhan-patil-868a8a339/" aria-label="LinkedIn" title="LinkedIn">
+  <svg class="social" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM6 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4ZM4.3 9.5V20h3.4V9.5Zm5.5 0V20H13v-5.2c0-3.1 4-3.5 4-.1V20h3.3v-6.2c0-5.3-5.3-5.6-7.3-3V9.5Z"/></svg>
+ </a>
+ <a href="Harshavardhan-Patil.pdf" download aria-label="Download résumé" title="Download résumé">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>
+ </a>
+ <a href="#hero" aria-label="Back to top" title="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4m-7 7 7-7 7 7"/></svg>
+ </a>
+</footer>
 <svg id="lines" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough"><feTurbulence baseFrequency=".05" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/></filter></defs></svg>
 <svg id="pen" preserveAspectRatio="xMidYMax meet" viewBox="0 0 44 300" aria-hidden="true">
@@ -226,7 +269,56 @@ img.preview{display:block;width:100%;object-fit:cover}
 <script>
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const hero=$('#hero'),pen=$('#pen'),title=$('#title'),hello=$('#hello'),lines=$('#lines')
-const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()
+const root=document.documentElement,theme=$('#theme')
+let ink
+function syncTheme(){
+ const dark=root.classList.contains('dark')
+ theme.setAttribute('aria-pressed',String(dark))
+ theme.title=dark?'Switch to light mode':'Switch to dark mode'
+ ink=getComputedStyle(root).getPropertyValue('--ink').trim()
+}
+syncTheme()
+theme.onclick=async()=>{
+ const dark=!root.classList.contains('dark')
+ function change(){
+  root.classList.toggle('dark',dark)
+  syncTheme()
+  if(done)letterInk(8000)
+  try{localStorage.setItem('portfolio-theme',dark?'dark':'light')}catch{}
+ }
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches)return change()
+ const rect=theme.getBoundingClientRect()
+ const x=rect.left+rect.width/2,y=rect.top+rect.height/2
+ const frames=inkSpread(x,y)
+ const transition=document.startViewTransition(change)
+ try{
+  await transition.ready
+  root.animate(frames,{pseudoElement:'::view-transition-new(root)',duration:2150,easing:'cubic-bezier(.24,.12,.32,1)'})
+ }catch{transition.skipTransition()}
+}
+function inkSpread(x,y){
+ const reach=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+ const seed=Math.random()*Math.PI*2
+ // Broad pools, smaller rivulets and fine fibres share one continuous edge.
+ const rays=Array.from({length:540},(_,i)=>{
+  const a=i*Math.PI*2/540
+  const pool=.042*Math.sin(5*a+seed)+.029*Math.sin(9*a-seed)+.017*Math.cos(17*a+seed)
+  const fibre=.005*Math.sin(83*a+seed)+.003*Math.cos(179*a-seed)+.004*(Math.random()-.5)
+  return {a,dx:Math.cos(a),dy:Math.sin(a),pool,fibre,last:0}
+ })
+ return Array.from({length:21},(_,j)=>{
+  const t=j/20
+  const points=rays.map(ray=>{
+   const {a,dx,dy,pool,fibre}=ray
+   const flow=.019*Math.sin(13*a+6*t+seed)+.012*Math.cos(31*a-10*t)+.008*Math.sin(57*a+16*t)
+   // Capillary spread slows near the far corner. Never pull a wet edge back.
+   const roughness=(pool+flow+fibre)*Math.min(1,(1-t)*4)
+   ray.last=Math.max(ray.last,(reach+6)*t*(1+roughness))
+   return (x+ray.last*dx).toFixed(1)+'px '+(y+ray.last*dy).toFixed(1)+'px'
+  })
+  return {clipPath:'polygon('+points.join(',')+')'}
+ })
+}
 const skills=['AI-integrated web apps','Full-stack development','REST APIs (FastAPI)','LLM agents','Voice AI','Machine learning','Cross-platform apps']
 const steps=[
  ['Listen','I ask users to walk me through the last time something went wrong.','M6 6H51V37H27L13 50V37H6Z M16 18H41M16 26H32'],
@@ -306,7 +398,7 @@ const split=el=>{
 
 const ribbon='M21 32L12 56L24 51L30 60L35 39L45 58L48 48L59 51L45 29 M52 22A19 19 0 1 1 14 22A19 19 0 1 1 52 22 M33 11L36 18L44 19L38 25L40 33L33 29L26 33L28 25L22 19L30 18Z'
 $('#library h2').insertAdjacentHTML('beforeend',' <svg aria-hidden="true" viewBox="0 0 66 65" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linejoin="round"><path d="'+ribbon+'"/></svg>')
-const categories=['all','patent & research','courses','hackathons']
+
 const certificates=[
  {id:'adobe',category:3,title:'Adobe University Hackathon',issuer:'Adobe',date:'9 August 2026',sortDate:'2026-08-09',takeaway:'Certificate of participation in the Adobe University Hackathon.'},
  {id:'codes',category:3,title:'Game of Codes – Season 2',issuer:'PES Modern College of Engineering, Pune',date:'Date not listed',sortDate:'',takeaway:'Certificate of participation in the second season of Game of Codes.'},
@@ -316,8 +408,9 @@ const certificates=[
  {id:'ibm',category:2,title:'Getting Started with Artificial Intelligence',issuer:'IBM SkillsBuild',date:'29 July 2026',sortDate:'2026-07-29',takeaway:'I completed IBM’s introductory credential in artificial intelligence.',verify:'https://www.credly.com/badges/24bc7735-bcb5-4abb-9342-b0b2da59ec6b'},
  {id:'genai',category:2,title:'Generative AI Foundations',issuer:'upGrad in collaboration with Microsoft',date:'21 August 2025',sortDate:'2025-08-21',takeaway:'I studied prompt engineering and how to use generative AI for analysis, presentations and automation.'}
 ]
-const board=$('#board'),viewer=$('#viewer'),more=$('#more')
-let category=0,expanded=false,filtered=[],selected=0
+const board=$('#board'),viewer=$('#viewer')
+const featured=[...certificates].sort((a,b)=>b.sortDate.localeCompare(a.sortDate)).slice(0,6)
+let selected=0
 function preview(item,large=false){
  const src='assets/certificates/'+item.id+(large?'':'-thumb')+'.webp'
  return '<img class="'+(large?'':'preview')+'" src="'+src+'" alt="'+item.title+' awarded to Harshavardhan Patil by '+item.issuer+'" loading="lazy">'
@@ -326,11 +419,11 @@ function metadata(item,large=false){
  return '<span class="cert-name" '+(large?'id="cert-title"':'')+'>'+item.title+'</span><span class="issuer">'+(item.category===3?'Participation · ':'')+item.issuer+'</span><span class="issued">'+item.date+'</span>'
 }
 function showCertificate(i){
- selected=(i+filtered.length)%filtered.length
- const item=filtered[selected]
+ selected=(i+featured.length)%featured.length
+ const item=featured[selected]
  $('#detail').innerHTML=preview(item,true)+'<div>'+metadata(item,true)+'<p>'+item.takeaway+'</p>'+(item.verify?'<a class="trail-link" href="'+item.verify+'" target="_blank" rel="noopener">Verify credential ↗</a>':'')+'</div>'
- $('#counter').textContent=(selected+1)+' / '+filtered.length
- $('#prev').disabled=$('#next').disabled=filtered.length<2
+ $('#counter').textContent=(selected+1)+' / '+featured.length
+ $('#prev').disabled=$('#next').disabled=featured.length<2
  if(!viewer.open)viewer.showModal()
 }
 $('#dismiss').onclick=()=>viewer.close()
@@ -340,12 +433,7 @@ viewer.onkeydown=e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showCertificate(selected+(e.key==='ArrowRight'?1:-1))}
 }
 viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
-function renderBoard(refresh=true){
- filtered=certificates.filter(c=>!category||category===c.category).sort((a,b)=>b.sortDate.localeCompare(a.sortDate))
- all('#filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===category))
- board.replaceChildren()
- board.scrollLeft=0
- filtered.slice(0,expanded?filtered.length:6).forEach((item,i)=>{
+featured.forEach((item,i)=>{
   const card=document.createElement('button')
   card.className='note'
   card.style.setProperty('--angle',[-1.5,1.2,-.7,1.7,-1.1,.8][i%6]+'deg')
@@ -355,21 +443,6 @@ function renderBoard(refresh=true){
   board.append(card)
   split(card.querySelector(".cert-name"))
  })
- more.hidden=filtered.length<=6
- more.textContent=expanded?'show fewer':'show all ('+filtered.length+')'
- more.setAttribute('aria-expanded',expanded)
- $('#empty').hidden=!!filtered.length
- updateControls()
- if(refresh)refreshCards()
-}
-categories.forEach((name,i)=>{
- const b=document.createElement('button')
- b.textContent=name
- b.onclick=()=>{category=i;expanded=false;renderBoard()}
- $('#filters').append(b)
-})
-more.onclick=()=>{expanded=!expanded;renderBoard();if(!expanded)$('#library').scrollIntoView({block:'start'})}
-renderBoard(false)
 
 function writer(el){
  el.querySelectorAll('.letter').forEach(c=>c.style.transform='none')
@@ -478,7 +551,7 @@ function layout(){
  pin.style.position='static'
  board.scrollLeft=0
  const pinTop=Math.max(10,Math.min(110,innerHeight-pin.offsetHeight-10))
- const span=reduced?1:filtered.length*285
+ const span=reduced?1:featured.length*285
  track.style.height=pin.offsetHeight+span+'px'
  track.style.setProperty('--pin-top',pinTop+'px')
  lines.style.visibility='hidden'
@@ -515,16 +588,9 @@ function layout(){
    s.from=prev
    s.start=s.at(0)
    s.liftAt=total
-   if(row.boardRun&&prev){
-    // Board units are milliseconds. Finish the tick, pause, slide, then lower the nib.
-    if(s.title){
-     s.slideStart=total+240
-     s.slideEnd=s.slideStart+1050
-     total=s.slideEnd+120
-    }else total+=260
-   }else if(prev)total+=Math.min(155,24+Math.hypot(prev[0]-s.start[0],prev[1]-s.start[1])*.42)
+   if(prev)total+=Math.min(155,24+Math.hypot(prev[0]-s.start[0],prev[1]-s.start[1])*.42)
    s.begin=total
-   total+=row.boardRun?(s.title?Math.max(800,s.length*1.9):330):s.lengthWeight||Math.max(30,s.length)
+   total+=s.lengthWeight||Math.max(30,s.length)
    s.end=total
    prev=s.at(1)
   }
@@ -544,7 +610,7 @@ function layout(){
     }
     if(cursor<s.liftAt||cursor>s.end)continue
     if(cursor<s.begin){
-     const k=s.slideStart?clamp((cursor-s.slideStart)/(s.slideEnd-s.slideStart)):(cursor-s.liftAt)/(s.begin-s.liftAt)
+     const k=(cursor-s.liftAt)/(s.begin-s.liftAt)
      const t=k*k*(3-2*k),lift=Math.sin(Math.PI*k)
      tip={point:[mix(s.from[0],s.start[0],t),mix(s.from[1],s.start[1],t)-10*lift],lift}
     }else tip=s.write?s.tip:{point:s.at(f),lift:0}
@@ -573,6 +639,7 @@ function layout(){
     const length=title.querySelectorAll('.letter').length*20
     run.strokes.push({title,write,length,at:f=>write(f).point})
     stroke(run,card.querySelector('.checkmark path'))
+    run.strokes.at(-1).lengthWeight=150
     const x=card.getBoundingClientRect().left+card.offsetWidth/2-board.getBoundingClientRect().left-board.clientWidth/2
     run.offsets.push(Math.min(board.scrollWidth-board.clientWidth,Math.max(0,x)))
    }
@@ -626,7 +693,9 @@ function layout(){
  route.style.strokeDashoffset=routeLength
  // Allocate scroll distance section by section so the writing stays in view.
  const max=document.documentElement.scrollHeight-innerHeight
+ const finished=routeMax>0&&writtenY>=routeMax
  routeMax=Math.max(1,max-1)
+ if(finished)writtenY=routeMax
  // Duplicate distance keys hold the ink exactly at each loop during the detour.
  distances=[{y:parkSpan,d:0}]
  const reserve=Math.min(185,innerHeight*.24)
@@ -682,7 +751,7 @@ function layout(){
  introWrite(done?1:0)
  if(done){letterInk(8000);scrollPaint();onScroll()}
 }
-let inkY=0,frameId=0,lastFrame=0
+let inkY=0,writtenY=0,frameId=0,lastFrame=0
 // Scroll reveals a writing task. Once its row is in view, let the pen
 // finish the entire row and return to the margin even if scrolling stops.
 function cardFinish(mark){
@@ -713,6 +782,9 @@ function followScroll(now){
  const dt=Math.min(40,Math.max(1,now-lastFrame))
  lastFrame=now
  const target=writingTarget(scrollY)
+ // Keep closing the pen if the visitor scrolls away during the finale.
+ if(writtenY>=routeMax-parkSpan&&writtenY<routeMax&&target<routeMax)
+  writtenY=Math.min(routeMax,writtenY+dt*parkSpan/2700)
  const gap=target-inkY
  // Follow normal wheel steps gradually, skipping distant offscreen sections on jumps.
  const lag=Math.min(320,innerHeight*.38)
@@ -729,12 +801,15 @@ function followScroll(now){
  if(writing)speed=(writing.end-writing.begin)/(1.25*(writing.duration||780+writing.count*24))
  const ending=inkY>=routeMax-parkSpan
  if(parking||ending)speed=parkSpan/(ending?(gap>0?2700:1200):880)
- const pace=inBoard&&writing===run ? .87*(run.end-run.begin)/run.total :
+ const pace=inBoard&&writing===run?Math.min(1.15,Math.max(speed,distance/1150)):
   ending&&gap>0||parking&&distance<=parkSpan?speed:Math.max(speed,distance/760)
- const step=Math.min(distance,dt*pace,Math.max(dt*.15,distance*(1-Math.exp(-dt/145))))
+ // Slow fresh strokes, including catch-up, without slowing navigation over dry ink.
+ const fresh=gap>0&&inkY>=writtenY&&!parking&&(writing||flourish)
+ const elapsed=fresh?dt*.7:dt
+ const step=Math.min(distance,elapsed*pace,Math.max(elapsed*.15,distance*(1-Math.exp(-elapsed/145))))
  inkY=distance<=step?target:inkY+Math.sign(gap)*step
  scrollPaint()
- if(inkY!==target)frameId=requestAnimationFrame(followScroll)
+ if(inkY!==target||(writtenY>=routeMax-parkSpan&&writtenY<routeMax))frameId=requestAnimationFrame(followScroll)
 }
 function onScroll(){
  if(!done&&scrollY>0)finish()
@@ -747,26 +822,28 @@ function onScroll(){
 function scrollPaint(){
  $('header').classList.toggle('scrolled',scrollY>30)
  if(!done)return
- lines.style.visibility=inkY>0||reduced?'visible':'hidden'
- // The dash and nib share the same arc length, including when rewinding.
- const i=distances.findIndex(k=>k.y>inkY)
+ // Ink only advances. The certificate viewport can still travel both ways.
+ writtenY=Math.max(writtenY,inkY)
+ lines.style.visibility=writtenY>0||reduced?'visible':'hidden'
+ const i=distances.findIndex(k=>k.y>writtenY)
  const a=distances[i-1],b=distances[i]
- const distance=reduced||i<0?routeLength:i===0?0:mix(a.d,b.d,(inkY-a.y)/(b.y-a.y))
+ const distance=reduced||i<0?routeLength:i===0?0:mix(a.d,b.d,(writtenY-a.y)/(b.y-a.y))
  route.style.strokeDashoffset=routeLength-distance
  const q=route.getPointAtLength(distance)
  let point=[q.x,q.y],lift=0,angle=mix(-38,-27,clamp(distance/180))
  for(const h of excursions){
-  const f=reduced?1:clamp((inkY-h.begin)/(h.end-h.begin))
+  const f=reduced?1:clamp((writtenY-h.begin)/(h.end-h.begin))
   const enter=h.boardRun ? .055:h.strokes ? .10 : .15,leave=h.boardRun ? .925:h.strokes ? .82 : .75
   const progress=clamp((f-enter)/(leave-enter))
   if(h.progress!==progress){h.tip=h.write(progress);h.progress=progress}
   let tip=h.tip
   if(h.boardRun&&!reduced){
-   const cursor=progress*h.total
+   const view=(inkY-h.begin)/(h.end-h.begin)
+   const cursor=clamp((view-enter)/(leave-enter))*h.total
    let x=0
    for(let k=1;k<h.offsets.length;k++){
     const next=h.strokes[2*k]
-    const phase=clamp((cursor-next.slideStart)/(next.slideEnd-next.slideStart))
+    const phase=clamp((cursor-next.liftAt)/(next.begin-next.liftAt))
     x=mix(x,h.offsets[k],ease(phase))
     if(phase<1)break
    }
@@ -783,11 +860,11 @@ function scrollPaint(){
    point=tip.point;lift=tip.lift;angle=0
   }
  }
- const finale=reduced?1:clamp((inkY-routeMax+parkSpan)/parkSpan)
+ const finale=reduced?1:clamp((writtenY-routeMax+parkSpan)/parkSpan)
  closeAndRest(finale,[q.x,q.y-scrollY])
  if(!finale&&!draw){
   const screen=[point[0],point[1]-scrollY]
-  const parked=clamp(1-Math.min(inkY,routeMax-inkY)/parkSpan)
+  const parked=clamp(1-Math.min(writtenY,routeMax-writtenY)/parkSpan)
   if(parked)parkPen(screen,parked,angle)
   else place(screen,lift,angle)
  }
@@ -837,7 +914,7 @@ hero.onpointerdown=e=>{
  if(e.target.closest('a,button')||e.pointerType==='touch'||e.button)return
  finish();hero.setPointerCapture(e.pointerId)
  draw=pathIn($('#scribble'),'M'+e.clientX+' '+(e.clientY+scrollY)+'l.1 0')
- draw.style.cssText='fill:none;stroke:'+ink+';stroke-width:3;stroke-linecap:round;stroke-linejoin:round'
+ draw.style.cssText='fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round'
  $('#clear').hidden=false;place([e.clientX,e.clientY])
 }
 hero.onpointermove=e=>{
@@ -847,23 +924,12 @@ hero.onpointermove=e=>{
 hero.onlostpointercapture=()=>{draw=null;scrollPaint()}
 $('#clear').onclick=()=>{$('#scribble').replaceChildren();$('#clear').hidden=true}
 
-function visibleCards(){
- const r=board.getBoundingClientRect()
- return all('.note').filter(c=>{const b=c.getBoundingClientRect();return b.left+b.width*.5>=r.left&&b.right-b.width*.5<=r.right})
+const pageProgress=$('#page-progress')
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-innerHeight
+ pageProgress.style.transform='scaleX('+(max>0?clamp(scrollY/max):0)+')'
 }
-function updateControls(){
- const cards=all('.note'),visible=visibleCards()
- $('#range').textContent=(cards.indexOf(visible[0])+1)+'–'+(cards.indexOf(visible.at(-1))+1)+' of '+cards.length
- $('#backCard').disabled=board.scrollLeft<2
- $('#forwardCard').disabled=board.scrollLeft+board.clientWidth>=board.scrollWidth-2
- $('.board-controls').hidden=board.scrollWidth<=board.clientWidth+1
-}
-function refreshCards(){
- const pinned=run&&scrollY>=run.begin&&scrollY<=run.end
- layout()
- if(pinned&&!reduced){inkY=run.begin;scrollTo(0,Math.ceil(run.begin)+1)}
- onScroll()
-}
+addEventListener('scroll',updateProgress,{passive:true})
 function moveCards(direction){
  if(!run)return
  const stride=board.querySelector('.note').offsetWidth+24
@@ -873,9 +939,6 @@ function moveCards(direction){
  const mark=run.strokes[Math.max(0,index)*2+1]
  scrollTo({top:Math.ceil(cardFinish(mark)-5),behavior:'smooth'})
 }
-$('#backCard').onclick=()=>moveCards(-1)
-$('#forwardCard').onclick=()=>moveCards(1)
-board.addEventListener('scroll',updateControls,{passive:true})
 let touchX=0
 board.addEventListener('touchstart',e=>{touchX=e.touches[0].clientX},{passive:true})
 board.addEventListener('touchend',e=>{
@@ -884,11 +947,11 @@ board.addEventListener('touchend',e=>{
 },{passive:true})
 if(!reduced)uncapPen(0,rest)
 Promise.all(['36px Hand','50px Book','italic 50px Book','500 17px Body','700 16px Body'].map(f=>document.fonts.load(f).catch(()=>[]))).then(()=>document.fonts.ready).then(()=>{
- layout();scrollPaint()
+ layout();updateProgress();scrollPaint()
  all('.fade').forEach((el,i)=>el.style.transitionDelay=(reduced?0:i*.11)+'s')
  requestAnimationFrame(intro)
  addEventListener('scroll',onScroll,{passive:true})
  if(scrollY>0)onScroll()
- addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{layout();updateControls()},100)})
+ addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{layout();updateProgress()},100)})
 })
 </script></html>
