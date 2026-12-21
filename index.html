@@ -515,9 +515,16 @@ function layout(){
    s.from=prev
    s.start=s.at(0)
    s.liftAt=total
-   if(prev)total+=Math.min(155,24+Math.hypot(prev[0]-s.start[0],prev[1]-s.start[1])*.42)
+   if(row.boardRun&&prev){
+    // Board units are milliseconds. Finish the tick, pause, slide, then lower the nib.
+    if(s.title){
+     s.slideStart=total+240
+     s.slideEnd=s.slideStart+1050
+     total=s.slideEnd+120
+    }else total+=260
+   }else if(prev)total+=Math.min(155,24+Math.hypot(prev[0]-s.start[0],prev[1]-s.start[1])*.42)
    s.begin=total
-   total+=s.lengthWeight||Math.max(30,s.length)
+   total+=row.boardRun?(s.title?Math.max(800,s.length*1.9):330):s.lengthWeight||Math.max(30,s.length)
    s.end=total
    prev=s.at(1)
   }
@@ -537,7 +544,7 @@ function layout(){
     }
     if(cursor<s.liftAt||cursor>s.end)continue
     if(cursor<s.begin){
-     const k=(cursor-s.liftAt)/(s.begin-s.liftAt)
+     const k=s.slideStart?clamp((cursor-s.slideStart)/(s.slideEnd-s.slideStart)):(cursor-s.liftAt)/(s.begin-s.liftAt)
      const t=k*k*(3-2*k),lift=Math.sin(Math.PI*k)
      tip={point:[mix(s.from[0],s.start[0],t),mix(s.from[1],s.start[1],t)-10*lift],lift}
     }else tip=s.write?s.tip:{point:s.at(f),lift:0}
@@ -566,7 +573,6 @@ function layout(){
     const length=title.querySelectorAll('.letter').length*20
     run.strokes.push({title,write,length,at:f=>write(f).point})
     stroke(run,card.querySelector('.checkmark path'))
-    run.strokes.at(-1).lengthWeight=150
     const x=card.getBoundingClientRect().left+card.offsetWidth/2-board.getBoundingClientRect().left-board.clientWidth/2
     run.offsets.push(Math.min(board.scrollWidth-board.clientWidth,Math.max(0,x)))
    }
@@ -723,7 +729,7 @@ function followScroll(now){
  if(writing)speed=(writing.end-writing.begin)/(1.25*(writing.duration||780+writing.count*24))
  const ending=inkY>=routeMax-parkSpan
  if(parking||ending)speed=parkSpan/(ending?(gap>0?2700:1200):880)
- const pace=inBoard&&writing===run?Math.min(1.15,Math.max(speed,distance/1150)):
+ const pace=inBoard&&writing===run ? .87*(run.end-run.begin)/run.total :
   ending&&gap>0||parking&&distance<=parkSpan?speed:Math.max(speed,distance/760)
  const step=Math.min(distance,dt*pace,Math.max(dt*.15,distance*(1-Math.exp(-dt/145))))
  inkY=distance<=step?target:inkY+Math.sign(gap)*step
@@ -760,7 +766,7 @@ function scrollPaint(){
    let x=0
    for(let k=1;k<h.offsets.length;k++){
     const next=h.strokes[2*k]
-    const phase=clamp((cursor-next.liftAt)/(next.begin-next.liftAt))
+    const phase=clamp((cursor-next.slideStart)/(next.slideEnd-next.slideStart))
     x=mix(x,h.offsets[k],ease(phase))
     if(phase<1)break
    }
